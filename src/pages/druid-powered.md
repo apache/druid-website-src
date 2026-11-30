@@ -29,6 +29,10 @@ With Druid’s sub‑second query latency, we can rapidly slice and dice engagem
 
 We use Druid as the core analytics engine, which powers a multitude of real-time dashboards and widgets, used both by customers and internal staff. Sub-second query response times, the removal of obsolete data cubes, ad-hoc analytics and the seamless integration of historical and real-time data are the main reasons we have chosen Druid. Advertisers, agencies and publishers can get insights on hundreds of metrics and dimensions specific to the advertising industry, having the possibility to slice and dice the data according to their needs.
 
+## Affenhand
+
+[Affenhand](https://www.affenhand.de) is a German online shop for gym and home training equipment with storefronts in German, English and French. We stream our web server access logs through Apache Kafka into Druid, rolled up per minute by path group, cache status and bot class. Druid lets us measure bot traffic, cache hit rates and response times over months and check the effect of every new traffic rule, without storing IP addresses. A detailed write-up (in German) is available at [pw.is](https://pw.is/apache-druid-onlineshop/).
+
 ## Airbnb
 
 Druid powers slice and dice analytics on both historical and realtime-time metrics. It significantly reduces latency of analytic queries and help people to get insights more interactively.
