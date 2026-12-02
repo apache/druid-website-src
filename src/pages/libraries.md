@@ -76,7 +76,6 @@ UIs
 ---
 
 * [Apache Superset](https://github.com/apache/superset) - Superset is a modern data exploration and data visualization platform.
-* [Deep.Explorer](https://www.deep.bi/solutions/apache-druid) - A UI built for slice & dice analytics, adhoc queries and powerful, easy data visualizations
 * [Embeddable](https://embeddable.com) - Developer-first customer-facing dashboards for your [Druid DB](https://docs.embeddable.com/data/credentials#druid)
 * [Grafana](https://github.com/societe-generale/druidplugin) - A plugin for [Grafana](http://grafana.org/)
 * [grafana](https://github.com/Quantiply/grafana-plugins/tree/master/features/druid) - A plugin for [Grafana](http://grafana.org/)
@@ -95,6 +94,8 @@ Tools
 * [rovio-ingest](https://github.com/rovio/rovio-ingest) - An implementation of the DatasourceV2 interface of Apache Spark™ for writing Spark Datasets to Apache Druid™.
 * [rb-druid-indexer](https://github.com/redBorder/rb-druid-indexer) - redBorder cluster-compatible distributed service for automatically managing Druid supervisor task submissions and spec file configurations.
 * [druid-mcp-server](https://github.com/iunera/druid-mcp-server) - A comprehensive Model Context Protocol (MCP) server for Apache Druid that provides extensive tools, resources, and prompts for managing and analyzing Druid clusters. (handles query, ingestion, basic security and druid-health)
+* [deep-bi/druid-operator](https://github.com/deep-bi/druid-operator) - Deep.BI's fork of the Apache Druid Operator for Kubernetes, with bug fixes and production defaults. Compatible with upstream, installed as a Helm chart from charts.deep.bi.
+* [deep-bi/druid-msq-mode-router](https://github.com/deep-bi/druid-msq-mode-router) - One query endpoint that sends each query to the native engine or to MSQ, based on whether the broker's segment timeline covers the queried interval.
 
 Community Extensions
 --------------------
@@ -102,6 +103,8 @@ Community Extensions
 These are extensions from the community, beyond those included in the Druid repository itself.
 
 * [acesinc/druid-cors-filter-extension](https://github.com/acesinc/druid-cors-filter-extension) - An extension to enable CORS headers in http requests.
+* [deep-bi/deep-druid-extensions](https://github.com/deep-bi/deep-druid-extensions) - A pack of extensions: a filtering emitter, an exact distinct count aggregator, a same-or-null aggregator and an IP range filter.
+* [deep-bi/druid-opentelemetry-metrics-extensions](https://github.com/deep-bi/druid-opentelemetry-metrics-extensions) - Reads metrics in the OpenTelemetry (OTLP) format.
 
 Add Your Software
 -----------------
