@@ -28,9 +28,11 @@ module.exports={
     "disableHeaderTitle": true,
   },
   "onBrokenLinks": "log",
-  "onBrokenMarkdownLinks": "log",
   markdown: {
     mermaid: true,
+    hooks: {
+      onBrokenMarkdownLinks: "log",
+    },
   },
   "presets": [
     [
@@ -46,6 +48,7 @@ module.exports={
           "routeBasePath": "/docs/"+buildVersion,
           "sidebarPath": "./sidebars.json"
         },
+        "blog": false,
         "theme": {
          "customCss": [
           "./src/css/customTheme.css",
@@ -151,5 +154,11 @@ module.exports={
         "src": "img/favicon.png"
       }
     },
+  },
+  future: {
+    v4: {
+      fasterByDefault: true,
+      removeLegacyPostBuildHeadAttribute: true
+    }
   }
 }
