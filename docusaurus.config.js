@@ -28,9 +28,11 @@ module.exports={
     "disableHeaderTitle": true,
   },
   "onBrokenLinks": "log",
-  "onBrokenMarkdownLinks": "log",
   markdown: {
     mermaid: true,
+    hooks: {
+      onBrokenMarkdownLinks: "log",
+    },
   },
   "presets": [
     [
