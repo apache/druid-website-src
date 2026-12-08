@@ -45,7 +45,7 @@ Different Druid versions run different docusaurus versions due to upgrades. The 
 
 ### Install Docusaurus 
 
-You need a supported version of node, such as the latest Node 18. If you use [mise](https://mise.jdx.dev/), run `mise install` to get the version pinned in `mise.toml`.
+You need a supported version of node, such as the latest Node LTS (26). If you use [mise](https://mise.jdx.dev/), run `mise install` to get the version pinned in `mise.toml`.
 
 Run `npm install` in the root of the directory.
 
