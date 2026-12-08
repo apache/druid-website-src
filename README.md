@@ -29,7 +29,7 @@ If you only need to update the homepage widgets,  use the `--no-docs` flag (as s
 
 > Note that different versions of Druid use different versions of Docusaurus due to upgrades
 
-By default, the repo always starts/builds latest if you run `npm start|build` or `yarn start|build`. This way, you can always view the site locally.
+By default, the repo always starts/builds latest if you run `npm start|build`. This way, you can always view the site locally.
 
 The build scripts described in [Publish the site](#publish-the-site) handles building the versioned docs for when you're ready to do a release.
 
@@ -44,9 +44,9 @@ Different Druid versions run different Docusaurus versions due to upgrades. The 
 
 ### Install Docusaurus 
 
-You need a supported version of node, such as the latest Node 22.
+You need a supported version of node, such as the latest Node LTS (26). If you use [mise](https://mise.jdx.dev/), run `mise install` to get the version pinned in `mise.toml`.
 
-Run `npm install` or `yarn install` in the root of the directory.
+Run `npm install` in the root of the directory.
 
 ### Publish the site
 
@@ -60,7 +60,7 @@ Before you start:
 
 2. From the root of `druid-website-src`, go to `scripts/`.
 
-3. In `scripts`, run `python do_all_things.py -v VERSION`. The script assumes you used `npm` to install. See example 3 if you use `yarn`.
+3. In `scripts`, run `python do_all_things.py -v VERSION`. The script assumes you used `npm` to install.
 
     **Example 1**: This command builds version 27.0.0 of the docs and latest.
     
@@ -74,13 +74,7 @@ Before you start:
     python do_all_things.py -v 27.0.0 --skip-install
     ```
 
-    **Example 3**: If you want to use yarn instead of npm, specify the flag `--yarn`.
-    
-    ```
-    python do_all_things.py -v 27.0.0 --yarn
-    ```
-
-    **Example 4**: If you have apache/druid in different place from druid-website-src, or use a different directory name than `druid`, specify its path using the `--source` flag.
+    **Example 3**: If you have apache/druid in different place from druid-website-src, or use a different directory name than `druid`, specify its path using the `--source` flag.
 
     ```
     python do_all_things.py -v 27.0.0 --source /my/path/to/apache/druid
@@ -124,7 +118,7 @@ These releases were built using Docusaurus 3.7 with all the backwards compatibil
 The HTML files for pre-Docusaurus 2 versions (versions before 26) are in `./docs`. If you need to publish updated versions of those files for any reason, you need to build the docs with Docusaurus 1 in the `apache/druid` repo first:
 
 1. Checkout the branch you want to build, such as `25.0.0` in `apache/druid`.
-2. In `apache/druid/website`, install the old version of Docusaurus and run `npm run build` or `yarn build`.
+2. In `apache/druid/website`, install the old version of Docusaurus and run `npm run build`.
 3. Copy the HTML files for the docs from the build output to `/docs/VERSION` in this repo.
 4. Copy those files to `/docs/VERSION` in `druid-website`.
 

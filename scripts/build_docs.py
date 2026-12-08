@@ -24,7 +24,7 @@ import shutil
 import subprocess
 import sys
 
-def build_docs(versions, use_yarn):
+def build_docs(versions):
 
     # define the folders that Docusaurus builds into and a temporary one
     build_dir = "build"
@@ -44,10 +44,7 @@ def build_docs(versions, use_yarn):
             print(re.sub(r"^var buildVersion.*", replacement, line), end='')
 
         # build the docs
-        if not use_yarn:
-            subprocess.run(["npm", "run", "build"])
-        else:
-            subprocess.run(["yarn", "build"])
+        subprocess.run(["npm", "run", "build"])
 
         # move output to temporary directory since docusaurus 3
         # overwrites build directory with each build.
@@ -67,7 +64,7 @@ def build_docs(versions, use_yarn):
     shutil.move(temp_dir, build_dir)
 
 
-def main(versions, skip_install, use_yarn):
+def main(versions, skip_install):
 
     # from druid-website-src/scripts,
     # move to druid-website-src to run the npm commands
@@ -80,16 +77,13 @@ def main(versions, skip_install, use_yarn):
     if not skip_install:
         print("Installing Docusaurus...")
 
-        if not use_yarn:
-            subprocess.run(["npm", "install"])
-        else:
-            subprocess.run(["yarn", "install"])
+        subprocess.run(["npm", "install"])
 
     # remove the old build directory
     shutil.rmtree('build', ignore_errors=True)
 
     # do the actual builds
-    build_docs(versions, use_yarn)
+    build_docs(versions)
 
 
 if __name__ == "__main__":
@@ -104,10 +98,6 @@ if __name__ == "__main__":
                         help="Skip the Docusaurus 3 installation",
                         action='store_true')
 
-    parser.add_argument("--yarn", default=False,
-                        help="Use yarn to install and build instead of npm",
-                        action='store_true')
-
     args = parser.parse_args()
 
-    main(args.versions, args.skip_install, args.yarn)
+    main(args.versions, args.skip_install)

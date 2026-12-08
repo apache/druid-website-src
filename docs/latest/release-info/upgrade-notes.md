@@ -26,17 +26,15 @@ The upgrade notes assume that you are upgrading from the Druid version that imme
 
 For the full release notes for a specific version, see the [releases page](https://github.com/apache/druid/releases).
 
-## Announcements
-
 ## 37.0.0
 
 ### Upgrade notes
 
 #### Hadoop-based ingestion
 
-Support for Hadoop-based ingestion has been removed. The feature was deprecated in Druid 34.
+Support for Hadoop-based ingestion has been removed. The feature was deprecated in Druid 32.
 
-Use one of Druid's other supported ingestion methods, such as SQL-based ingestion or MiddleManager-less ingestion using Kubernetes.
+Use one of Druid's other supported ingestion methods, such as SQL-based ingestion or MiddleManager-less ingestion using Kubernetes&circledR;.
 
 [#19109](https://github.com/apache/druid/pull/19109)
 
@@ -62,7 +60,7 @@ You can't perform a rolling upgrade from versions earlier than Druid 0.23.
 
 #### Metadata storage for auto-compaction with compaction supervisors
 
-Automatic compaction using compaction supervisors now requires incremental segment metadata caching to be enabled on the Overlord and Coordinator in the runtime properties. Specifically, the `druid.manager.segments.useIncrementalCache` config must be set to `always` or `ifSynced`. For more information about the config, see [Segment metadata cache](https://druid.apache.org/docs/latest/configuration/#segment-metadata-cache-experimental).
+Automatic compaction using compaction supervisors now requires incremental segment metadata caching to be enabled on the Overlord and Coordinator in the runtime properties. Specifically, the `druid.manager.segments.useIncrementalCache` config must be set to `always` or `ifSynced`. For more information about the config, see [Segment metadata cache](../configuration/index.md#segment-metadata-cache).
 
 Additionally, metadata store changes are required for this upgrade.
 
@@ -271,7 +269,7 @@ This feature is introduced in Druid 33.0.
 
 ### Incompatible changes
 
-### ANSI-SQL compatibility and query results
+#### ANSI-SQL compatibility and query results
 
 Support for the configs that let you maintain older behavior that wasn't ANSI-SQL compliant have been removed:
 
@@ -289,7 +287,7 @@ For more information about how to update your queries, see the [migration guide]
 
 [#17568](https://github.com/apache/druid/pull/17568) [#17609](https://github.com/apache/druid/pull/17609)
 
-### Java support
+#### Java support
 
 Java support in Druid has been updated:
 
@@ -300,13 +298,13 @@ We recommend that you upgrade to Java 17.
 
 [#17466](https://github.com/apache/druid/pull/17466)
 
-### Javascript support
+#### Javascript support
 
 - Javascript tiered broker selector strategy and Javascript filters currently do not work on Java 17.
 
 ### Deprecations
 
-### Hadoop-based ingestion
+#### Hadoop-based ingestion
 
 Hadoop-based ingestion is now deprecated. We recommend that you migrate to SQL-based ingestion. 
 
