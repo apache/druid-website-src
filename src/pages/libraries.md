@@ -60,10 +60,23 @@ Some great folks have written their own libraries to interact with Apache Druid.
 #### .NET
 
 * [raygun/druid4net](https://github.com/MindscapeHQ/druid4net) - A .NET client for Druid written in C#. Supports the .NET full framework and .NET Core.
+* [oskar11120/Apache.Druid.Querying](https://github.com/oskar11120/Apache.Druid.Querying) - Apache Druid client library/micro-orm for dotnet 6+ inspired by EF Core.
 
 #### Rust
 
 * [bugzmanov/druid-io-rs](https://github.com/bugzmanov/druid-io-rs) - Fully asynchronous, future-enabled Apache Druid client library for rust programming language.
+
+#### ADBC
+
+* [adbc-drivers/druid](https://github.com/adbc-drivers/druid) - An ADBC (Arrow Database Connectivity) driver for Druid
+
+External Druid data readers
+---------------------------
+Tools and libraries that allow to access and query Druid data (segments) directly.
+
+#### Spark
+
+* [deep-bi/spark-druid-segment-reader](https://github.com/deep-bi/spark-druid-segment-reader) - Apache Spark connector for Scala and Python APIs for reading Druid segments directly from the Deep Storage. It replaces the need for the scan queries as Spark can load any historical segments directly (e.g. for heavy queries or machine learning). 
 
 Other Druid Distributions
 -------------------------
@@ -76,10 +89,10 @@ UIs
 ---
 
 * [Apache Superset](https://github.com/apache/superset) - Superset is a modern data exploration and data visualization platform.
-* [Deep.Explorer](https://www.deep.bi/solutions/apache-druid) - A UI built for slice & dice analytics, adhoc queries and powerful, easy data visualizations
 * [Embeddable](https://embeddable.com) - Developer-first customer-facing dashboards for your [Druid DB](https://docs.embeddable.com/data/credentials#druid)
 * [Grafana](https://github.com/societe-generale/druidplugin) - A plugin for [Grafana](http://grafana.org/)
 * [grafana](https://github.com/Quantiply/grafana-plugins/tree/master/features/druid) - A plugin for [Grafana](http://grafana.org/)
+* [LibreDB Studio](https://github.com/libredb/libredb-studio) - A self-hosted, MIT-licensed database IDE in the browser. Queries Druid over the SQL HTTP endpoint (`POST /druid/v2/sql`, Router `8888` or Broker `8082`) with no driver dependency, renders `EXPLAIN` as the native query plan, and browses datasources in the same interface as its other SQL, NoSQL, analytics and search connections
 * [Pivot](https://github.com/implydata/pivot) - An exploratory analytics UI for Druid
 * [Metabase](https://github.com/metabase/metabase) - Simple dashboards, charts and query tool for your Druid DB
 * [Metatron](https://github.com/metatron-app/metatron-discovery) - All-in-one analytics with Druid from easy data preparation to fast visualization
@@ -96,6 +109,8 @@ Tools
 * [apache-druid-mcp-server](https://github.com/AnilPuram/apache-druid-mcp-server) - Model Context Protocol (MCP) server for Apache Druid that provides AI tools and clients with seamless access to query, manage, and interact with Druid datasources through standardized MCP tools.
 * [iunera/druid-mcp-server](https://github.com/iunera/druid-mcp-server) - A Java-based Model Context Protocol (MCP) server for Apache Druid built with Spring AI, supporting OAuth, basic-security-extension, readonlymode, and the latest MCP protocol (stdio/sse/http).
 * [iunera/data-philter](https://github.com/iunera/data-philter) - A local-first, privacy-focused conversational AI interface that translates natural language into SQL for Apache Druid and ClickHouse.
+* [deep-bi/druid-operator](https://github.com/deep-bi/druid-operator) - Deep.BI's fork of the Apache Druid Operator for Kubernetes, with bug fixes and production defaults. Compatible with upstream, installed as a Helm chart from charts.deep.bi.
+* [deep-bi/druid-msq-mode-router](https://github.com/deep-bi/druid-msq-mode-router) - One query endpoint that sends each query to the native engine or to MSQ, based on whether the broker's segment timeline covers the queried interval.
 
 Community Extensions
 --------------------
@@ -103,6 +118,8 @@ Community Extensions
 These are extensions from the community, beyond those included in the Druid repository itself.
 
 * [acesinc/druid-cors-filter-extension](https://github.com/acesinc/druid-cors-filter-extension) - An extension to enable CORS headers in http requests.
+* [deep-bi/deep-druid-extensions](https://github.com/deep-bi/deep-druid-extensions) - A pack of extensions: a filtering emitter, an exact distinct count aggregator, a same-or-null aggregator and an IP range filter.
+* [deep-bi/druid-opentelemetry-metrics-extensions](https://github.com/deep-bi/druid-opentelemetry-metrics-extensions) - Reads metrics in the OpenTelemetry (OTLP) format.
 
 Add Your Software
 -----------------

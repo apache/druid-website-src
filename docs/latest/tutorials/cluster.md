@@ -24,7 +24,7 @@ sidebar_label: Clustered deployment
   -->
 
 
-Apache Druid is designed to be deployed as a scalable, fault-tolerant cluster.
+Apache&circledR; Druid is designed to be deployed as a scalable, fault-tolerant cluster.
 
 In this document, we'll set up a simple cluster and discuss how it can be further configured to meet
 your needs.
@@ -133,7 +133,7 @@ The [basic cluster tuning guide](../operations/basic-cluster-tuning.md) has info
 
 We recommend running your favorite Linux distribution. You will also need 
 
-* [Java 17](../operations/java.md)
+* [Java 25](../operations/java.md)
 * Python 3
 
 :::info
@@ -150,14 +150,14 @@ First, download and unpack the release archive. It's best to do this on a single
 since you will be editing the configurations and then copying the modified distribution out to all
 of your servers.
 
-[Download](https://www.apache.org/dyn/closer.cgi?path=/druid/35.0.1/apache-druid35.0.1-bin.tar.gz)
-the 35.0.1 release.
+[Download](https://www.apache.org/dyn/closer.cgi?path=/druid/39.0.0/apache-druid39.0.0-bin.tar.gz)
+the 39.0.0 release.
 
 Extract Druid by running the following commands in your terminal:
 
 ```bash
-tar -xzf apache-druid-35.0.1-bin.tar.gz
-cd apache-druid-35.0.1
+tar -xzf apache-druid-39.0.0-bin.tar.gz
+cd apache-druid-39.0.0
 ```
 
 In the package, you should find:
@@ -166,7 +166,6 @@ In the package, you should find:
 * `bin/*` - scripts related to the [single-machine quickstart](index.md)
 * `conf/druid/cluster/*` - template configurations for a clustered setup
 * `extensions/*` - core Druid extensions
-* `hadoop-dependencies/*` - Druid Hadoop dependencies
 * `lib/*` - libraries and dependencies for core Druid
 * `quickstart/*` - files related to the [single-machine quickstart](index.md)
 
@@ -277,27 +276,6 @@ mapred-site.xml) on the classpath of your Druid processes. You can do this by co
 `conf/druid/cluster/_common/`.
 
 Please see the [HDFS extension](../development/extensions-core/hdfs.md) documentation for more info.
-
-<a name="hadoop"></a>
-
-## Configure for connecting to Hadoop (optional)
-
-If you will be loading data from a Hadoop cluster, then at this point you should configure Druid to be aware
-of your cluster:
-
-- Update `druid.indexer.task.hadoopWorkingPath` in `conf/druid/cluster/middleManager/runtime.properties` to
-a path on HDFS that you'd like to use for temporary files required during the indexing process.
-`druid.indexer.task.hadoopWorkingPath=/tmp/druid-indexing` is a common choice.
-
-- Place your Hadoop configuration XMLs (core-site.xml, hdfs-site.xml, yarn-site.xml,
-mapred-site.xml) on the classpath of your Druid processes. You can do this by copying them into
-`conf/druid/cluster/_common/core-site.xml`, `conf/druid/cluster/_common/hdfs-site.xml`, and so on.
-
-Note that you don't need to use HDFS deep storage in order to load data from Hadoop. For example, if
-your cluster is running on Amazon Web Services, we recommend using S3 for deep storage even if you
-are loading data using Hadoop or Elastic MapReduce.
-
-For more info, please see the [Hadoop-based ingestion](../ingestion/hadoop.md) page.
 
 ## Configure Zookeeper connection
 
@@ -423,7 +401,7 @@ Copy the Druid distribution and your edited configurations to your Master server
 If you have been editing the configurations on your local machine, you can use *rsync* to copy them:
 
 ```bash
-rsync -az apache-druid-35.0.1/ MASTER_SERVER:apache-druid-35.0.1/
+rsync -az apache-druid-39.0.0/ MASTER_SERVER:apache-druid-39.0.0/
 ```
 
 ### No Zookeeper on Master
