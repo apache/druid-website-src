@@ -22,17 +22,17 @@ title: "Release notes"
   ~ under the License.
   -->
 
-<!--Replace 34.0.0 with the correct Druid version.-->
+<!--Replace 39.0.0 with the correct Druid version.-->
 
-Apache Druid 34.0.0 contains over 270 new features, bug fixes, performance enhancements, documentation improvements, and additional test coverage from 48 contributors.
+Apache Druid 39.0.0 contains over 680 new features, bug fixes, performance enhancements, documentation improvements, and additional test coverage from 42 contributors.
 
 <!--
 Replace {{MILESTONE}} with the correct milestone number. For example: https://github.com/apache/druid/issues?q=is%3Aclosed+milestone%3A28.0+sort%3Aupdated-desc+
 -->
 
-See the [complete set of changes](https://github.com/apache/druid/milestone/62?closed=1) for additional details, including bug fixes.
+See the [complete set of changes](https://github.com/apache/druid/milestone/69?closed=1) for additional details, including bug fixes.
 
-Review the [upgrade notes](#upgrade-notes) and [incompatible changes](#incompatible-changes) before you upgrade to Druid 34.0.0.
+Review the [upgrade notes](#upgrade-notes) and [incompatible changes](#incompatible-changes) before you upgrade to Druid 39.0.0.
 If you are upgrading across multiple versions, see the [Upgrade notes](upgrade-notes.md) page, which lists upgrade notes for the most recent Druid versions.
 
 <!-- 
@@ -57,405 +57,397 @@ For tips about how to write a good release note, see [Release notes](https://git
 
 This section contains important information about new and existing features.
 
-### Java 11 support
+### Java
 
-**Update**: Support for Java 11 is scheduled to end with Druid 37.0.0. 
+Support for Java 21 has been dropped. You must upgrade to Java 25.
 
-Java 11 support has been deprecated since Druid 32.0, and official support will be removed as early as Druid 35.0.0
+### DDL statements for the catalog (experimental)
 
-### Hadoop-based ingestion
+Druid now supports CREATE and ALTER statements to manage metadata in the catalog. Use them to declare a table's columns, time partitioning, clustering, aggregate projections, and physical layout, instead of setting these in each ingestion spec.
 
-**Update**: Support for Hadoop-based ingestion is scheduled to end with Druid 37.0.0.
+This feature is off by default. To enable it, set `druid.sql.planner.enableCatalogDdl` to `true`.
 
-Hadoop-based ingestion has been deprecated since Druid 32.0 and will be removed as early as Druid 35.0.0. 
-We recommend one of Druid's other supported ingestion methods, such as [SQL-based ingestion](../multi-stage-query/index.md) or [MiddleManager-less ingestion using Kubernetes](../development/extensions-core/k8s-jobs.md).
+For more information, see [Catalog](../development/extensions-core/catalog.md).
 
-As part of this change, you must now opt-in to using the deprecated `index_hadoop` task type. If you don't do this, your Hadoop-based ingestion tasks will fail.
+[#19830](https://github.com/apache/druid/pull/19830) [#20377](https://github.com/apache/druid/pull/20377) [#20452](https://github.com/apache/druid/pull/20452) [#19770](https://github.com/apache/druid/pull/19770) [#19711](https://github.com/apache/druid/pull/19711)
 
-To opt-in, set `druid.indexer.task.allowHadoopTaskExecution` to `true` in your `common.runtime.properties` file.
+### Kafka header-based filtering
 
-[#18239](https://github.com/apache/druid/pull/18239)
+Kafka supervisors can now filter records by their headers. This reduces ingestion CPU and memory use when you only need some of a topic's records.
 
-### Use SET statements for query context parameters
+To use the filter, add `headerBasedFilterConfig` to the supervisor's `ioConfig`. Use an `in` filter where `dimension` is the header name and `values` lists the header values to ingest. Records whose header value isn't in the list are dropped, and offsets still advance.
 
-You can now use SET statements to define query context parameters for a query through the [Druid console](#set-statements-in-the-druid-console) or the [API](#set-statements-with-the-api).
+Filtering is permissive: records are ingested if they don't have the header, if the header value is null, empty, or can't be decoded, or if evaluation fails.
 
-[#17894](https://github.com/apache/druid/pull/17894) [#17974](https://github.com/apache/druid/pull/17974)
+The new `ingest/events/filtered` metric reports how many records header filtering dropped.
 
-#### SET statements in the Druid console
+[#18525](https://github.com/apache/druid/pull/18525)
 
-The web console now supports using SET statements to specify query context parameters. For example, if you include `SET timeout = 20000;` in your query, the timeout query context parameter is set:
+### Typed query context parameters
 
-```sql
-SET timeout = 20000;
-SELECT "channel", "page", sum("added") from "wikipedia" GROUP BY 1, 2
-```
+Common query context parameters listed in [Query context reference](../querying/query-context-reference.md) and [Scan queries](../querying/scan-query.md) are now typed `QueryContextParameter` descriptors. The following changes apply to the query context handling:
 
-[#17966](https://github.com/apache/druid/pull/17966)
+* Integer and long parameters reject values that aren't exact integers instead of truncating or wrapping them. For example `1.5`, and values out of range. Integral values like 5.0 or "5.0" are still accepted. Invalid values now fail with an error message: "Query context parameter [x] should be ...."
+* A null in the query context, or SET x = NULL, no longer clears a default configured with `druid.query.default.context` or the Broker dynamic configuration. The default applies as if the key were not set. Previously the null reached readers, which used the built-in default. To override a configured default, set an explicit value.
+* `maxSubqueryBytes` is a typed string parameter that accepts auto, disabled or a non-negative number of bytes, as the subquery guardrail does. Invalid values such as `SET maxSubqueryBytes = TRUE` now fail during validation, and numbers such as `1e9` are now accepted.
 
-#### SET statements with the API
+[#20555](https://github.com/apache/druid/pull/20555/)
 
-SQL queries issued to `/druid/v2/sql` can now include multiple SET statements to build up context for the final statement. For example, the following SQL query results includes the `timeout`, `useCache`, `populateCache`, `vectorize`, and `engine` query context parameters: 
+### Druid JDBC driver
 
-```sql
-SET timeout = 20000;
-SET useCache = false;
-SET populateCache = false;
-SET vectorize = 'force';
-SET engine = 'msq-dart'
-SELECT "channel", "page", sum("added") from "wikipedia" GROUP BY 1, 2
-```
+Druid now provides its own JDBC driver that uses the `/druid/v2/sql/` endpoint. We recommend that you switch from the Avatica driver to this driver. The new driver provides the following benefits: driver-side connection management that doesn't require sticky load balancing, streaming results, support for SET statements, and support for non-native SQL engines.
 
-The API call for this query looks like the following: 
+[#19951](https://github.com/apache/druid/pull/19951)
 
-```curl
-curl --location 'http://HOST:PORT/druid/v2/sql' \
---header 'Content-Type: application/json' \
---data '{
-  "query": "SET timeout=20000; SET useCache=false; SET populateCache=false; SET engine='\''msq-dart'\'';SELECT  user,  commentLength,COUNT(*) AS \"COUNT\" FROM wikipedia GROUP BY 1, 2 ORDER BY 2 DESC",
-  "resultFormat": "array",
-  "header": true,
-  "typesHeader": true,
-  "sqlTypesHeader": true
-}'
-```
+### Netty 4.2
 
-This improvement also works for INSERT and REPLACE queries using the MSQ task engine. Note that JDBC isn't supported.
+Druid now uses Netty 4.2 for its HTTP client. Previously, Druid used Netty 3. This is a substantive change in memory characteristics:
 
-#### Improved HTTP endpoints
+- Direct memory: The HTTP client now consumes some direct memory. Operators running close to their `-XX:MaxDirectMemorySize` budget may need to increase it.
+- Pooled buffers: Buffers are now pooled, so resident memory may appear higher than under Netty 3, even when idle. This is normal for a pooled allocator.
 
-You can now use raw SQL in the HTTP body for `/druid/v2/sql` endpoints. You can set `Content-Type` to `text/plain` instead of `application/json`, so you can provide raw text that isn't escaped. 
+There are new configs that control the behavior of the HTTP client: `druid.global.http.connectTimeout`, `druid.global.http.allocator`, `druid.broker.http.connectTimeout`, and `druid.broker.http.allocator`. You can also set some Netty configs directly.
 
- [#17937](https://github.com/apache/druid/pull/17937)
+[#19567](https://github.com/apache/druid/pull/19567)
 
-### Cloning Historicals (experimental)
+### Quality of service filtering for Coordinator
 
-You can now configure clones for Historicals using the dynamic Coordinator configuration `cloneServers`. Cloned Historicals are useful for situations such as rolling updates where you want to launch a new Historical as a replacement for an existing one.
+You can now enable QoS filtering for the Coordinator to prevent a burst of slow API requests from exhausting the thread pool and blocking health checks.
 
-Set the config to a map from the target Historical server to the source Historical:
+Use `druid.coordinator.server.maxConcurrentRequests` to configure this feature `(default: max(1, max(serverHttpNumThreads - 4, serverHttpNumThreads * 0.8)))`. Set this property to `0` to turn it off.
 
-```
-  "cloneServers": {"historicalClone":"historicalOriginal"}
-```
+Leader-status endpoints are excluded from the cap so load balancers/monitors stay unaffected.
 
-The clone doesn't participate in regular segment assignment or balancing. Instead, the Coordinator mirrors any segment assignment made to the original Historical onto the clone, so that the clone becomes an exact copy of the source. Segments on the clone Historical do not count towards replica counts either. If the original Historical disappears, the clone remains in the last known state of the source server until removed from the `cloneServers` config.
-
-When you query your data using the native query engine, you can prefer (`preferClones`), exclude (`excludeClones`), or include (`includeClones`) clones by setting the query context parameter `cloneQueryMode`. By default, clones are excluded.
-
-As part of this change, new Coordinator APIs are available. For more information, see [Coordinator APIs for clones](#coordinator-apis-for-clones).
-
-[#17863](https://github.com/apache/druid/pull/17863) [#17899](https://github.com/apache/druid/pull/17899) [#17956](https://github.com/apache/druid/pull/17956) 
-
-### Embedded kill tasks on the Overlord (Experimental)
-
-You can now run kill tasks directly on the Overlord itself. Embedded kill tasks provide several benefits; they:
-
-- Kill segments as soon as they're eligible 
-- Don't take up tasks slot
-- finish faster since they use optimized metadata queries and don't launch a new JVM
-- Kill a small number of segments per task, ensuring locks on an interval aren't held for too long
-- Skip locked intervals to avoid head-of-line blocking
-- Require minimal configuration
-- Can keep up with a large number of unused segments in the cluster
-
-This feature is controlled by the following configs:
-
-- `druid.manager.segments.killUnused.enabled` - Whether the feature is enabled or not (Defaults to `false`)
-- `druid.manager.segments.killUnused.bufferPeriod` - The amount of time that a segment must be unused before it is able to be permanently removed from metadata and deep storage. This can serve as a buffer period to prevent data loss if data ends up being needed after being marked unused (Defaults to `P30D`)
-
-To use embedded kill tasks, you need to have segment metadata cache enabled.
-
-As part of this feature, [new metrics](#overlord-kill-task-metrics) have been added.
-
-[#18028](https://github.com/apache/druid/pull/18028) [#18124](https://github.com/apache/druid/pull/18124)
-
-### Preferred tier selection 
-You can now configure the Broker service to prefer Historicals on a specific tier. This is useful for across availability zone deployment. Brokers in one AZ select historicals in the same AZ by default but still keeps the ability to select historical nodes in another AZ if historicals in the same AZ are not available.
-
-To enable, set property `druid.broker.select.tier` to `perferred` in Broker runtime properties. You can then configure `druid.broker.select.tier.preferred.tier` to the tier you want each broker to prefer (i.e. for brokers in `AZ1`, you could set this to the tier name of your `AZ1` historical servers).
-
-[#18136](https://github.com/apache/druid/pull/18136)
-
-### Dart improvements 
-
-The Dart query engine now uses the `/druid/v2/sql` endpoint like other SQL query engines. The former Dart specific endpoint is no longer supported. To use Dart for a query, include the `engine` query context parameter and set it to `msq-dart`.
-
-[#18003](https://github.com/apache/druid/pull/18003) [#18003](https://github.com/apache/druid/pull/18003)
-
-Enabling Dart remains the same, add the following line to your `broker/runtime.properties` and `historical/runtime.properties` files:
-
-```
-druid.msq.dart.enabled = true
-```
-
-Additionally, Dart now queries real-time tasks by default. You can control this behavior by setting the query context parameter `includeSegmentSource` to `REALTIME` (default) or `NONE`, in a similar way to MSQ tasks. You can also run synchronous or asynchronous queries. 
-
-[#18076](https://github.com/apache/druid/pull/18076) [#18241](https://github.com/apache/druid/pull/18241)
-
-### `SegmentMetadataCache` on the Coordinator
-
-[#17996](https://github.com/apache/druid/pull/17996) [#17935](https://github.com/apache/druid/pull/17935)
+[#19271](https://github.com/apache/druid/pull/19271)
 
 ## Functional area and related changes
 
 This section contains detailed release notes separated by areas.
 
-### Web console
-
-- You can now assign tiered replications to tiers that aren't currently online [#18050](https://github.com/apache/druid/pull/18050)
-- You can now filter tasks by the error in the Task view [#18057](https://github.com/apache/druid/pull/18057)
-- Improved SQL autocomplete and added JSON autocomplete [#18126](https://github.com/apache/druid/pull/18126)
-- Changed how the web console determines what functions are available, improving things like auto-completion [#18214](https://github.com/apache/druid/pull/18214)
-- Updated the web console to use the Overlord APIs instead of Coordinator APIs when managing segments, such as marking them as unused [#18172](https://github.com/apache/druid/pull/18172)
-
 ### Ingestion
 
-- Improved concurrency for batch and streaming ingestion tasks [#17828](https://github.com/apache/druid/pull/17828)
-- Removed the `useMaxMemoryEstimates` config. When set to false, Druid used a much more accurate memory estimate that was introduced in Druid 0.23.0. That more accurate method is the only available method now. The config has defaulted to false for several releases [#17936](https://github.com/apache/druid/pull/17936)
+- Added support for RE2/J regex for the `regex` input format [#19514](https://github.com/apache/druid/pull/19514)
+- Changed the S3 client to use the AWS-recommended standard retry policy. You can customize the retry strategy using `druid.s3.retryMode` and `druid.s3.maxAttempts` [#19892](https://github.com/apache/druid/pull/19892)
+- Protobuf ingestion now keeps the default value of `proto3` fields that are not marked optional. Previously an `int32` field holding `0` (or a string holding "", a `bool` holding false, an `enum` holding its first value) was ingested as null. Such fields now ingest as their actual value. [#20485](https://github.com/apache/druid/pull/20485)
+
+#### SQL-based ingestion
+
+-  Workers now only pass the necessary worker context instead of the entire worker context to the task context. [#20650](https://github.com/apache/druid/pull/20650)
+
 
 #### Streaming ingestion
 
-##### Multi-stream supervisors (experimental)
+##### Ingesting from selected partitions
 
-You can now use more than one supervisor to ingest data into the same datasource. Use the `id` field to distinguish between supervisors ingesting into the same datasource (identified by `spec.dataSchema.dataSource` for streaming supervisors).
+Kafka supervisors now accept `ioConfig.partitionIds`, which lets you ingest only selected partitions of a topic. For example, you can use this for independent diagnostic ingestion.
 
-When using this feature, make sure you set `useConcurrentLocks` to `true` for the `context` field in the supervisor spec.
+[#20474](https://github.com/apache/druid/pull/20474)
 
-[#18149](https://github.com/apache/druid/pull/18149) [#18082](https://github.com/apache/druid/pull/18082)
+##### Cost-based autoscaler improvements
 
-##### Supervisors and the underlying input stream
-
-Seekable stream supervisors (Kafka, Kinesis, and Rabbit) can no longer be updated to ingest from a different input stream (such as a topic for Kafka). Since such a change is not fully supported by the underlying system, a request to make such a change will result in a 400 error. 
-
-[#17955](https://github.com/apache/druid/pull/17955) [#17975](https://github.com/apache/druid/pull/17975)
+- You can now simulate the cost-based autoscaler for Kafka to help determine the optimal task count for different amounts of lag. [#19687](https://github.com/apache/druid/pull/19687)
+- You can now set a critical lag threshold for the cost-based autoscaler. When lag reaches 75% of the threshold, the autoscaler bypasses the scale-up boundary. When lag reaches 100%, the autoscaler scales up to the maximum task count. [#19655](https://github.com/apache/druid/pull/19655)
+- You can now choose to configure cooldown for the cost-based autoscaler for a supervisor in one of 2 ways:
+     - **High sensitivity**: Set `minScaleUpDelay / minScaleDownDelay < taskDuration`. For example if `minScaleUpDelay = taskDuration / 2`, there would be at most 1 scaling event between 2 task rollovers
+     - **Low sensitivity** : Set `minScaleUpDelay / minScaleDownDelay > taskDuration`. In this case, cooldown is effectively ignored and the scaling happens on task rollover only.
+     [#20706](https://github.com/apache/druid/pull/20706)
+- The cost-based autoscaler now uses running averages instead of instantaneous values of task metrics to make decisions for the cost based auto-scaler. This leads to smoother scaling but may sometimes come at the cost of slightly delayed responses to change in metric trends that occur towards the end of the task lifecycle. For higher sensitivity to changing trends, set `minScaleUpDelay` and `minScaleDownDelay` to be smaller than `taskDuration`.
 
 ##### Other streaming ingestion improvements
 
-- Improved streaming ingestion so that it automatically determine the maximum number of columns to merge [#17917](https://github.com/apache/druid/pull/17917)
-
+- Fixed a bug where a Kafka indexing task would report a poll-idle-ratio of 1.0 (i.e. fully idle) before any sample was actually available, which could skew the supervisor autoscaler's averaged idle ratio across tasks. [#20783](https://github.com/apache/druid/pull/20783)
 
 ### Querying
 
-#### Metadata query for segments
+#### Query planning time
 
-You can use a segment metadata query to find the list of projections attached to a segment.
+You can now limit how long the Broker spends planning a SQL query with the new `druid.sql.planner.maxPlanningTimeMs` runtime property. You can also set it per query using the `maxPlanningTimeMs` query context parameter. When planning exceeds the configured budget, the query fails with an HTTP 504 Query timeout error instead of tying up a Broker thread. The default value is `0`, which disables the timeout.
 
-[#18119](https://github.com/apache/druid/pull/18119) [#18223](https://github.com/apache/druid/pull/)
+[#20314](https://github.com/apache/druid/pull/20314)
 
-#### `json_merge()` improvement
+#### Fixed JDK HTTP client failures caused by query response trailers
 
-`json_merge()` is now SQL-compliant when arguments are null. The function now returns null if any argument is null. For example, queries like SELECT JSON_MERGE(null, null) and SELECT JSON_MERGE(null, '{}') will return null instead of throwing an error.
+Brokers and Historicals now send the `X-Druid-Response-Complete` and `X-Error-Message` HTTP trailers only when the request includes the `TE: trailers` header. Clients that read these trailers must send that header. This fixes query failures (`java.net.ProtocolException: CR expected`) in `java.net.http.HttpClient-based` clients, including the Druid JDBC driver, on JDK 17.0.21, 21.0.13 and 25.0.5.
 
-[#17983](https://github.com/apache/druid/pull/17983)
+[#20717](https://github.com/apache/druid/pull/20717)
+
 #### Other querying improvements
 
-- You can now perform big decimal aggregations using the MSQ task engine [#18164](https://github.com/apache/druid/pull/18164)
-- Changed `MV_OVERLAP` and `MV_CONTAINS` functions now aligns more closely with the native `inType` filter [#18084](https://github.com/apache/druid/pull/18084)
-- Improved query handling when segments are temporarily missing on Historicals but not detected by Brokers. Druid doesn't return partial results incorrectly in such cases. [#18025](https://github.com/apache/druid/pull/18025)
+- You can now use Dart to query metadata tables such as those in the `sys` schema [#19952](https://github.com/apache/druid/pull/19952)
+- `CAST(x AS LONG)` is now accepted as an alias for `CAST(x AS BIGINT)` in Druid SQL [#20402](https://github.com/apache/druid/pull/20402)
+- Added `datasource` filter pushdown to `sys.segments` table [#19718](https://github.com/apache/druid/pull/19718)
+- Added framing support to the FIRST_VALUE and LAST_VALUE window functions [#19301](https://github.com/apache/druid/pull/19301)
+- Improved the performance of timeseries, timeBoundary, and scan queries that run in descending order [#19947](https://github.com/apache/druid/pull/19947)
+- Improved the performance of COALESCE [#18400](https://github.com/apache/druid/pull/18400)
+- Improved S3 API usage efficiency for MSQ tasks using durable storage and MSQ export [#19893](https://github.com/apache/druid/pull/19893)
+- Improved validation for catalog types and parsing for native type strings [#19769](https://github.com/apache/druid/pull/19769)
+- Upgraded to Calcite 1.42.0 [#19976](https://github.com/apache/druid/pull/19976) [#19370](https://github.com/apache/druid/pull/19370)
 
 ### Cluster management
 
-#### Configurable timeout for subtasks
+#### Kubernetes node labels
 
-You can now configure a timeout for `index_parallel` and `compact` type tasks. Set the context parameter `subTaskTimeoutMillis` to the maximum time in milliseconds you want to wait before a subtask gets canceled. By default, there's no timeout.
+The `druid-kubernetes-extensions` extension now supports a `k8sNodeLabel` dynamic config provider, which resolves configuration values from the labels of the Kubernetes node a Druid process runs on.
 
-Using this config helps parent tasks fail sooner instead of being stuck running zombie sub-tasks.
+[#20404](https://github.com/apache/druid/pull/20404)
 
-[#18039](https://github.com/apache/druid/pull/18039)
+#### Peon pod template
 
-#### Coordinator APIs for clones
+You can now retrieve the Peon pod template names currently configured on the Overlord using the new `GET` `/druid/indexer/v1/k8s/taskrunner/podTemplates` endpoint. It returns the name for each configured template. The endpoint requires CONFIG read permission and returns 404 when the Overlord is not using the custom template pod adapter.
 
-The following Coordinator APIs are now available:
+[#19712](https://github.com/apache/druid/pull/19712)
 
-- `/druid/coordinator/v1/cloneStatus` to get information about ongoing cloning operations.
-- `/druid/coordinator/v1/brokerConfigurationStatus` which returns the broker sync status for coordinator dynamic configs.
+#### Environment variables
 
-[#17899](https://github.com/apache/druid/pull/17899)
+The `environment` dynamic config provider now omits variables that are not set in the environment instead of producing a null value that fails consumers such as the Kafka supervisor with a `NullPointerException`. A skipped variable is logged at info level.
+
+[#20381](https://github.com/apache/druid/pull/20381)
+
+#### Connection pools
+
+You can now configure how the Druid connection pool tracks connection demand using `druid.global.http.poolImplementation`.
+
+The default is `retaining`. With `retaining`, the pool keeps every connection it opens and replaces each stale or broken connection with a new one, so the pool stays at its high-water mark.
+
+[#20542](https://github.com/apache/druid/pull/20542) [#20273](https://github.com/apache/druid/pull/20273)
+
+#### HTTP response headers
+
+Druid can now optionally return `X-Druid-Server`, `X-Druid-Service`, and `X-Druid-Version` on HTTP responses, allowing operators to identify the process and version that served a direct or Router-proxied request. These headers expose cluster topology and version information, so only enable them if all clients are permitted to receive it. To enable them, set `druid.server.http.enableResponseIdentityHeaders` to `true`.
+
+[#20268](https://github.com/apache/druid/pull/20268)
+
+#### Improved LDAP support
+
+Added support for LDAP group-based authorization on servers that do not return the `memberOf` attribute (such as OpenLDAP). Configure `groupBaseDn` and `groupSearch` on the LDAP credentials validator to enable a reverse group lookup that resolves group memberships automatically.
+
+[#19432](https://github.com/apache/druid/pull/19432)
+
+#### Table visibility
+
+Users who query tables they don't have READ permission for now see a "not found" error instead of a "forbidden" error.
+
+To restore the previous behavior, set `druid.sql.planner.authorizeTableVisibility` to `false`.
+
+Additionally, when set to `true`, INSERT and REPLACE require both READ and WRITE access to the target table. If this property is set to `false`, they only require WRITE permission. Regardless of the value of this property, tables only appear in INFORMATION_SCHEMA if the user has READ access to them.
+
+This is a breaking change that affects the permissions you need. For more information, see [permissions changes for SQL-based ingestion](#permissions-changes-for-sql-based-ingestion).
+
+[#20075](https://github.com/apache/druid/pull/20075)
+
+#### Java home variable
+
+Middle Managers now honor `JAVA_HOME` when using the `bin/java` script, which should be present in the working directory.
+
+Druid uses the following logic
+
+- If you specified a command (such as if `config.getJavaCommand` is not null), use that.
+- If `bin/run-java` exists, use that
+- Use java
+
+[#19709](https://github.com/apache/druid/pull/19709)
+
+#### Add QoS filtering for Coordinator endpoints
+
+Added configurable QoS filtering to the Coordinator to prevent a burst of slow API requests from exhausting the thread pool and blocking health checks .
+Added a new configuration: `druid.coordinator.server.maxConcurrentRequests` (default: `max(1, max(serverHttpNumThreads - 4, serverHttpNumThreads * 0.8))`, set `<= 0` to disable).
+Leader-status endpoints are excluded from the cap so load balancers and monitors remain unaffected.
+
+[#19271](https://github.com/apache/druid/pull/19271)
 
 #### Other cluster management improvements
 
-- Added the optional `taskCountStart`  property to the lag based auto scaler. Use it to specify the initial task count for the supervisor to be submitted with [#17900](https://github.com/apache/druid/pull/17900)
-- Added audit logs for the following `BasicAuthorizerResource` update methods: `authorizerUserUpdateListener`, `authorizerGroupMappingUpdateListener`, `authorizerUpdateListener` (deprecated) [#17916](https://github.com/apache/druid/pull/17916)
-- Added support for streaming task logs to Indexers [#18170](https://github.com/apache/druid/pull/18170)
-- Improved how MSQ task engine tasks get canceled, speeding it up and freeing up resources sooner [#18095](https://github.com/apache/druid/pull/18095)
+- Added a `KILL` task lock type that can be used by embedded kill tasks so that the `UnusedSegmentsKiller` does not skip intervals with active ingestions [#19921](https://github.com/apache/druid/pull/19921)
+- Added support for PostgreSQL to the `export-metadata` tool [#19698](https://github.com/apache/druid/pull/19698)
+- Peons running tasks that do not serve queries (for example, batch, compaction, and MSQ tasks) now ignore `druid.server.http.unannouncePropagationDelay` and shut down without waiting. Real-time streaming tasks still honor the delay [#20444](https://github.com/apache/druid/pull/20444)
+- Improved port binding. Druid nodes can now advertise a different plaintext port for peer discovery while binding Jetty to the actual service port [#19598](https://github.com/apache/druid/pull/19598)
+- Reduced the heap footprint of loaded segments [#20467](https://github.com/apache/druid/pull/20467)
+- Fixed the `shutdownAllTasks` Overlord API (`POST /druid/indexer/v1/datasources/{datasource}/shutdownAllTasks`), which returned a 404 error since Druid 32.0.0. [#20824](https://github.com/apache/druid/pull/20824)
+
+### Data management
+
+#### Skip intervals during compaction
+
+Auto-compaction now supports a `skipIntervals` setting in the datasource compaction config, allowing specific intervals to be excluded from compaction in addition to the existing `skipOffsetFromLatest` behavior. This is useful, for example, to exclude an interval that a backfill job is actively writing to, or one that consistently fails compaction.
+
+[#19792](https://github.com/apache/druid/pull/19792)
+
+#### Better visibility for large segment files
+
+Druid now reports when your range or hash partitioning settings produce overly large segment files (hot partitions) in a time chunk. Native batch ingestion with hash or range partitioning now logs a warning and emits the `ingest/segments/oversized` metric. The metric counts published segments with more than double `maxRowsPerSegment` rows, or more than triple `targetRowsPerSegment` for range partitioning. The task completion report also includes this count as `oversizedSegments`.
+
+[#20173](https://github.com/apache/druid/pull/20173)
+
+#### Faster segment searches
+
+You can now speed up segment searches in the in-memory timeline by enabling fast interval search. This feature uses an [interval tree](https://en.wikipedia.org/wiki/Interval_tree) index to organize the timeline in memory for faster loading and searching of segments.
+
+To use this feature, set `druid.segment.timeline.fastIntervalSearch` to `true`.
+
+[#19138](https://github.com/apache/druid/pull/19138) [#19861](https://github.com/apache/druid/pull/19861)
+
+#### Partial segment loading
+
+Druid now supports partial segment loading for virtual storage (on by default). To turn it off, set either of the following to `false`:
+
+- the runtime property `druid.indexer.task.virtualStoragePartialDownloadsEnabled`
+- the query context parameter `virtualStoragePartialDownloadsEnabled`
+
+[#19739](https://github.com/apache/druid/pull/19739)
+
+#### Other data management improvements
+
+- Added support for MD5 request checksums for S3-compatible storage. To enable this feature, set `druid.s3.enableLegacyMd5` to `true` [#20055](https://github.com/apache/druid/pull/20055)
+- Added support for pushing, pulling, and killing segments in Azure and Google Cloud deep storage without zip compression [#20454](https://github.com/apache/druid/pull/20454) [#20327](https://github.com/apache/druid/pull/20327) [#20382](https://github.com/apache/druid/pull/20382) [#20380](https://github.com/apache/druid/pull/20380)
+- Improved the loading algorithm to better disperse requests across Historical tiers when using virtual storage [#20155](https://github.com/apache/druid/pull/20155)
+- Improved the efficiency of embedded kill tasks [#19772](https://github.com/apache/druid/pull/19772)
 
 ### Metrics and monitoring
 
-#### Metrics for Historical cloning
+#### Tier storage metrics
 
-The following metrics for Historical cloning have been added: 
+The tier storage metrics now provide better observability for Historicals, with or without virtual storage. Two metrics, `tier/required/capacity` and `tier/total/capacity`, are deprecated and will be removed in a future release. Use `tier/storage/required` and `tier/storage/capacity` instead.
 
-- `config/brokerSync/time`
-- `config/brokerSync/total/time`
-- `config/brokerSync/error`
+[#20199](https://github.com/apache/druid/pull/20199)
 
+#### `task/run/time` metric
 
-#### Real-time ingestion metrics
+The `statsd` and `prometheus` emitters now emit the `taskStatus` dimension on `task/run/time`. This is a breaking change. For more information, see [alerts on `task/run/time`](#alerts-on-taskruntime).
 
-The following metrics for streaming ingestion have been added: 
-
-|Metric|Description|Dimensions|
-|------|------------|-----------|
-|`ingest/events/maxMessageGap`|Maximum seen time gap in milliseconds between each ingested event timestamp and the current system timestamp of metrics emission. This metric is reset every emission period.|`dataSource`, `taskId`, `taskType`, `groupId`, `tags`|Greater than 0, depends on the time carried in event.|
-|`ingest/events/minMessageGap`|Minimum seen time gap in milliseconds between each ingested event timestamp and the current system timestamp of metrics emission. This metric is reset every emission period.|`dataSource`, `taskId`, `taskType`, `groupId`, `tags`|Greater than 0, depends on the time carried in event.|
-|`ingest/events/avgMessageGap`|Average time gap in milliseconds between each ingested event timestamp and the current system timestamp of metrics emission. This metric is reset every emission period.|`dataSource`, `taskId`, `taskType`, `groupId`, `tags`|Greater than 0, depends on the time carried in event.|
-
-[#17847](https://github.com/apache/druid/pull/17847)
-
-#### Kafka consumer metrics
-
-The following metrics that correspond to Kafka metrics have been added:
-
-| Kafka metric           | Druid metric                     |
-|----------------------------|----------------------------------------|
-| `bytes-consumed-total`     | `kafka/consumer/bytesConsumed`         |
-| `records-consumed-total`   | `kafka/consumer/recordsConsumed`       |
-| `fetch-total`              | `kafka/consumer/fetch`                 |
-| `fetch-rate`               | `kafka/consumer/fetchRate`             |
-| `fetch-latency-avg`        | `kafka/consumer/fetchLatencyAvg`       |
-| `fetch-latency-max`        | `kafka/consumer/fetchLatencyMax`       |
-| `fetch-size-avg`           | `kafka/consumer/fetchSizeAvg`          |
-| `fetch-size-max`           | `kafka/consumer/fetchSizeMax`          |
-| `records-lag`              | `kafka/consumer/recordsLag`            |
-| `records-per-request-avg`  | `kafka/consumer/recordsPerRequestAvg`  |
-| `outgoing-byte-total`      | `kafka/consumer/outgoingBytes`         |
-| `incoming-byte-total`      | `kafka/consumer/incomingBytes`         |
-
-[#17919](https://github.com/apache/druid/pull/17919)
-
-#### Overlord kill task metrics
-
-|Metric|Description|Dimensions|
-|------|------------|-----------|
-|`segment/killed/metadataStore/count`|Number of segments permanently deleted from metadata store|`dataSource`, `taskId`, `taskType`, `groupId`, `tags`|
-|`segment/killed/deepStorage/count`|Number of segments permanently deleted from deep storage|`dataSource`, `taskId`, `taskType`, `groupId`, `tags`|
-|`segment/kill/queueReset/time`|Time taken to reset the kill queue on the Overlord. This metric is emitted only if `druid.manager.segments.killUnused.enabled` is true.||
-|`segment/kill/queueProcess/time`|Time taken to fully process all the jobs in the kill queue on the Overlord. This metric is emitted only if `druid.manager.segments.killUnused.enabled` is true.||
-|`segment/kill/jobsProcessed/count`|Number of jobs processed from the kill queue on the Overlord. This metric is emitted only if `druid.manager.segments.killUnused.enabled` is true.||
-|`segment/kill/skippedIntervals/count`|Number of intervals skipped from kill due to being already locked. This metric is emitted only if `druid.manager.segments.killUnused.enabled` is true.|`dataSource`, `taskId`|
-
-[#18028](https://github.com/apache/druid/pull/18028)
-
-#### New task metrics
-
-The MSQ task engine and Dart now support the following metrics:
-
-- `query/time`: Reported by controller and worker at the end of the query.
-- `query/cpu/time`: Reported by each worker at the end of the query.
-
-Additionally, MSQ task engine metrics now include the following dimensions:
-
-- `queryId`
-- `sqlQueryId`
-- `engine`: Denotes the engine used for the query, `msq-dart` or `msq-task`.
-- `dartQueryId`: (Dart only)
-- `type`: Always `msq`
-- `dataSource`
-- `interval`
-- `duration`
-- `success`
-
-[#18121](https://github.com/apache/druid/pull/18121)
+[#20122](https://github.com/apache/druid/pull/20122)
 
 #### Other metrics and monitoring improvements
 
-- Added the `description` dimension for the `task/run/time` metric 
-- Added a metric for how long it takes to complete an autoscale action: `task/autoScaler/scaleActionTime` [#17971](https://github.com/apache/druid/pull/17971)
-- Added a `taskType` dimension to Overlord-emitted task count metrics  [#18032](https://github.com/apache/druid/pull/18032)
-- Added the following groupBy metrics to the Prometheus emitter: `mergeBuffer/used`, `mergeBuffer/acquisitionTimeNs`, `mergeBuffer/acquisition`, `groupBy/spilledQueries`, `groupBy/spilledBytes`, and `groupBy/mergeDictionarySize` [#17929](https://github.com/apache/druid/pull/17929)
-- Changed the logging level for query cancellation from `warn` to `info` to reduce noise [#18046](https://github.com/apache/druid/pull/18046)
-- Changed query logging so that SQL queries that can't be parsed are no longer logged and don't emit metrics [#18102](https://github.com/apache/druid/pull/18102)
-- Changed the logging level for lifecycle from `debug` to `info` [#17884](https://github.com/apache/druid/pull/17884)
-- Added  `groupId` and `tasks` to Overlord logs [#17980](https://github.com/apache/druid/pull/17980)
-- You can now use the `druid.request.logging.rollPeriod` to configure the log rotation period (default 1 day) [#17976](https://github.com/apache/druid/pull/17976)
-- Improved metric emission on the Broker to include per-query result-level caching (`query/resultCache/hit` returning `1` means the cache was used) [#18063](https://github.com/apache/druid/pull/18063)
+- Peon task metrics for clusters that use the Kubernetes Overlord extension now include a `podTemplate` dimension. This makes it easier to monitor clusters that map different tasks to different pod templates [#20001](https://github.com/apache/druid/pull/20001)
+- Added `mergeBuffer/maxSpillProximity` which measures how close any single groupBy query came to spilling during the emission period, as a fraction in `[0.0, 1.0]` [#19627](https://github.com/apache/druid/pull/19627)
+- Added `taskType` to the various task count metrics, so you can filter them by task type [#20123](https://github.com/apache/druid/pull/20123)
 
-### Extensions
+### Contributor extensions
 
-#### Kubernetes
+#### Iceberg
 
-- The task runner log now includes the task id for a job and includes a log before a job is created [#18105](https://github.com/apache/druid/pull/18105)
+Apache Iceberg ingestion now supports an opt-in vectorized reader backed by `iceberg-arrow`. Enable it with `"useArrowReader": true`; tune batching with `arrowBatchSize` (default 1024). The Arrow path supports Parquet data files, dictionary-encoded values, schema evolution, time-travel snapshots, column projection, and predicate pushdown. Snapshots containing positional or equality delete files aren't supported, and Druid rejects them with an error; use the standard delete-aware reader for those snapshots. The Arrow path is not splittable, so keep it disabled where parallel batch throughput is required. The default reader remains unchanged, and both paths coexist under the same Iceberg input-source type.
 
+[#19510](https://github.com/apache/druid/pull/19510)
+
+#### Open Policy Agent
+
+Added the `druid-opa-authorizer` contributor extension, which enables authorization through Open Policy Agent (OPA). You can write Rego policies to control access to Druid resources based on user identity, action, and resource type. The extension supports both basic authentication and LDAP authentication workflows.
+
+[#19670](https://github.com/apache/druid/pull/19670)
 
 ## Upgrade notes and incompatible changes
 
 ### Upgrade notes
 
-#### Java 11 support
+#### Netty 4.2
 
-**Update**: Support for Java 11 is scheduled to end with Druid 37.0.0. 
+Druid now uses Netty 4.2 for its HTTP client. Previously, Druid used Netty 3. This is a substantive change in memory characteristics:
 
-Java 11 support has been deprecated since Druid 32.0, and official support will be removed as early as Druid 35.0.0
+- Direct memory: The HTTP client now consumes some direct memory. Operators running close to their `-XX:MaxDirectMemorySize` budget may need to increase it.
+- Pooled buffers: Buffers are now pooled, so resident memory may appear higher than under Netty 3, even when idle. This is normal for a pooled allocator.
 
-#### Hadoop-based ingestion
+There are new configs that control the behavior of the HTTP client: `druid.global.http.connectTimeout`, `druid.global.http.allocator`, `druid.broker.http.connectTimeout`, and `druid.broker.http.allocator`. You can also set some Netty configs directly.
 
-**Update**: Support for Hadoop-based ingestion is scheduled to end with Druid 37.0.0.
+[#19567](https://github.com/apache/druid/pull/19567)
 
-Hadoop-based ingestion has been deprecated since Druid 32.0 and will be removed as early as Druid 35.0.0. 
+#### Dart workers
 
-We recommend one of Druid's other supported ingestion methods, such as [SQL-based ingestion](../multi-stage-query/index.md) or [MiddleManager-less ingestion using Kubernetes](../development/extensions-core/k8s-jobs.md).
+Dart workers on Historicals are now announced and discovered by the Broker with a new `DartWorkerService` mechanism. If you've enabled Dart, follow the standard rolling upgrade order: during an upgrade, restart Historicals before the Broker; during a downgrade, restart the Broker before Historicals.
 
-As part of this change, you must now opt-in to using the deprecated `index_hadoop` task type. If you don't do this, your Hadoop-based ingestion tasks will fail.
-To opt-in, set `druid.indexer.task.allowHadoopTaskExecution` to `true` in your `common.runtime.properties` file.
-[#18239](https://github.com/apache/druid/pull/18239)
+[#20508](https://github.com/apache/druid/pull/20508)
 
-#### `groupBy` and `topN` queries
+#### Protobuf ingestion
 
-Druid now uses the `groupBy` native query type, rather than `topN`, for SQL queries that group
-by and order by the same column, have `LIMIT`, and don't have `HAVING`. This speeds up execution
-of such queries since `groupBy` is vectorized while `topN` is not. 
+- Protobuf ingestion now keeps the default value of `proto3` fields that are not marked optional. Previously an `int32` field holding `0` (or a string holding "", a `bool` holding false, an `enum` holding its first value) was ingested as null. Such fields now ingest as their actual value.
 
-You can restore the previous behavior by setting the query context parameter `useLexicographicTopN` to `true`. Behavior for `useApproximateTopN` is unchanged, and the default remains `true`.
+[#20485](https://github.com/apache/druid/pull/20485)
 
-[#18074](https://github.com/apache/druid/pull/18074)
-#### `IS_INCREMENTAL_HANDOFF_SUPPORTED` config removed
+#### Fixed JDK HTTP client failures caused by query response trailers
 
-Removed the `IS_INCREMENTAL_HANDOFF_SUPPORTED` context reference from supervisors, as incremental publishing has been the default behavior since version 0.16.0. This context was originally introduced to support rollback to `LegacyKafkaIndexTaskRunner` in versions earlier than 0.16.0, which has since been removed.
+Brokers and Historicals now send the `X-Druid-Response-Complete` and `X-Error-Message` HTTP trailers only when the request includes the `TE: trailers` header. Clients that read these trailers must send that header. This fixes query failures (`java.net.ProtocolException: CR expected`) in `java.net.http.HttpClient-based` clients, including the Druid JDBC driver, on JDK 17.0.21, 21.0.13 and 25.0.5.
 
-#### `useMaxMemoryEstimates` config removed 
+[#20717](https://github.com/apache/druid/pull/20717)
 
-Removed the `useMaxMemoryEstimates` config. When set to false, Druid used a much more accurate memory estimate that was introduced in Druid 0.23.0. That more accurate method is the only available method now. The config has defaulted to false for several releases. 
+#### Typed query context parameters
 
-[#17936](https://github.com/apache/druid/pull/17936)
+Common query context parameters listed in [Query context reference](../querying/query-context-reference.md) and [Scan queries](../querying/scan-query.md) are now typed `QueryContextParameter` descriptors. The following changes apply to the query context handling:
+
+* Integer and long parameters reject values that aren't exact integers instead of truncating or wrapping them. For example `1.5`, and values out of range. Integral values like 5.0 or "5.0" are still accepted. Invalid values now fail with an error message: "Query context parameter [x] should be ...."
+* A null in the query context, or SET x = NULL, no longer clears a default configured with `druid.query.default.context` or the Broker dynamic configuration. The default applies as if the key were not set. Previously the null reached readers, which used the built-in default. To override a configured default, set an explicit value.
+* `maxSubqueryBytes` is a typed string parameter that accepts auto, disabled or a non-negative number of bytes, as the subquery guardrail does. Invalid values such as `SET maxSubqueryBytes = TRUE` now fail during validation, and numbers such as `1e9` are now accepted.
+
+[#20555][https://github.com/apache/druid/pull/20555/]
+
+#### Java home variable
+
+Middle Managers now honor `JAVA_HOME` when using the `bin/java` script, which should be present in the working directory.
+
+Druid uses the following logic
+
+- If you specified a command (such as if `config.getJavaCommand` is not null), use that.
+- If `bin/run-java` exists, use that
+- Use java
+
+[#19709](https://github.com/apache/druid/pull/19709)
+
+#### Quality of service filtering for Coordinator
+
+You can now enable QoS filtering for the Coordinator to prevent a burst of slow API requests from exhausting the thread pool and blocking health checks.
+
+Use `druid.coordinator.server.maxConcurrentRequests` to configure this feature `(default: max(1, max(serverHttpNumThreads - 4, serverHttpNumThreads * 0.8)))`. Set this property to `0` to turn it off.
+
+Leader-status endpoints are excluded from the cap so load balancers/monitors stay unaffected.
+
+[#19271](https://github.com/apache/druid/pull/19271)
 
 ### Incompatible changes
 
+#### Permissions changes for SQL-based ingestion
+
+The [table visibility](#table-visibility) changes affect the permissions required for SQL-based ingestion. INSERT and REPLACE now require READ access (in addition to WRITE) on the target table.
+
+To restore the previous behavior, set `druid.sql.planner.authorizeTableVisibility` to `false`.
+
+[#20075](https://github.com/apache/druid/pull/20075)
+
+#### Alerts on `task/run/time`
+
+The `statsd` and `prometheus` emitters now emit the `taskStatus` dimension on `task/run/time`. This is a breaking change for dashboards and alerts on `task/run/time`:
+
+- `statsd` (non-DogStatsD mode): Dimension values are joined into the dotted metric name, so `druid.overlord.task.run.time.DATASOURCE.TASKTYPE` becomes `druid.overlord.task.run.time.DATASOURCE.TASKSTATUS.TASKTYPE`. Queries against the old name stop receiving data.
+- `statsd` (DogStatsD mode): A `taskStatus` tag is added. Existing queries keep working and aggregate over it.
+- `prometheus`: A `taskStatus` label is added. Update any queries that select on an exact label set and any recording rules that assume the old label set.
+
+To keep the previous behavior, pin the old dimension list with `druid.emitter.statsd.dimensionMapPath` or `druid.emitter.prometheus.dimensionMapPath`.
+
+[#20122](https://github.com/apache/druid/pull/20122)
+
+#### `SysMonitor` removed
+
+`SysMonitor` has been removed after being deprecated in Druid 27. Use `OshiSysMonitor` instead.
+
+[#20200](https://github.com/apache/druid/pull/20200)
+
+#### MariaDB Connector/J 3.x changes connection URI behavior
+
+The MariaDB JDBC connector has been upgraded from from 2.7.3 to 3.5.10, which has the following impact:
+
+- For `druid.metadata.storage.connector.connectURI` with `org.mariadb.jdbc.Driver`, use `jdbc:mariadb:`. A legacy `jdbc:mysql:` URI remains usable only if it includes `permitMysqlScheme`. For example, `jdbc:mysql://<host>/druid?permitMysqlScheme`, because metadata storage passes the URI directly to the driver.
+- For MariaDB-backed SQL input sources and JDBC lookups with the default `druid.access.jdbc.enforceAllowedProperties=true`, use `jdbc:mariadb:`. Druid's JDBC property validation does not route `jdbc:mysql:` to the Connector/J 3.x parser, and `permitMysqlScheme` is not in the default `druid.access.jdbc.allowedProperties`, Adding the option alone is not sufficient.
+- Users who continue supplying Connector/J 2.x do not need to change existing `jdbc:mysql:` or `jdbc:mariadb:` URIs. MySQL Connector/J users are unaffected.
+- Images rebuilt from `distribution/docker/Dockerfile.mariadb` now install Connector/J 3.5.10 and must follow the 3.x guidance above.
+
+[#20036](https://github.com/apache/druid/pull/20036)
+
 ### Developer notes
 
-- Some maven plugins no longer use hard-coded version numbers. Instead, they now pull from the Apache parent [#18138](https://github.com/apache/druid/pull/18138)
+#### Web console code editor
+
+The web console's code editors moved from Ace (`ace-builds` and `react-ace`) to Code Mirror 6. All editors now share a single `CodeEditor` component, including the workbench, the explore view's SQL inputs, JSON inputs, spec and value dialogs, history, and explain. Two Lezer grammars, one for DruidSQL and one for Hjson, drive the highlighting and the completions.
+
+[#20507](https://github.com/apache/druid/pull/20507)
 
 #### Dependency updates
 
-- Added `j2objc-annotations` [#18154](https://github.com/apache/druid/pull/18154)
-
-The following dependencies have had their versions bumped:
-
-- `apache.kafka` from `3.9.0` to `3.9.1` [#18178](https://github.com/apache/druid/pull/18178)
-- `aws.sdk` for Java from `1.12.638` to  `1.12.784` [#18068](https://github.com/apache/druid/pull/18068)
-- `fabric8` from `6.7.2` to `6.13.1`. The updated `fabric8` version uses `Vert.x` as an HTTP client instead of  `OkHttp` [#17913](https://github.com/apache/druid/pull/17913)
-- Curator from `5.5.0` to `5.8.0` [#17857](https://github.com/apache/druid/pull/17857)
-- `com.fasterxml.jackson.core` from `2.12.7.1` to `2.18.4` [#18013](https://github.com/apache/druid/pull/18013)
-- `fabric8` from `6.13.1` to `7.2.0`
-- `org.apache.parquet:parquet-avro` from `1.15.1` to `1.15.2`  [#18131](https://github.com/apache/druid/pull/18131)
-- `commons-beanutils:commons-beanutils` from `1.9.4` to `1.11.0` [#18132](https://github.com/apache/druid/pull/18132)
-- `form-data` from `4.0.0` to `4.0.4` [18310](https://github.com/apache/druid/pull/18310)
-- `guava` from `32.0.1` to `32.1.3` [#18154](https://github.com/apache/druid/pull/18154)
-- `confluent` from `6.2.12` to `6.2.15` [#18154](https://github.com/apache/druid/pull/18154)
-- `netty4` from `4.1.118.Final` to `4.1.122.Final` [#18154](https://github.com/apache/druid/pull/18154)
-- `slf4j` from `1.7.36` to `2.0.16` [#18154](https://github.com/apache/druid/pull/18154)
-- `commons-logging` from `1.1.1` to `1.3.5` [#18154](https://github.com/apache/druid/pull/18154)
-- `commons-lang3` to `3.17.0` [#18154](https://github.com/apache/druid/pull/18154)
-- `commons-text` to `1.13.1` [#18154](https://github.com/apache/druid/pull/18154)
-- `json-smart` to `2.5.2` [#18154](https://github.com/apache/druid/pull/18154)
-- `kotlin-stdlib` to `1.9.25` [#18154](https://github.com/apache/druid/pull/18154)
-- `joda-time` to `2.14.0` [#18154](https://github.com/apache/druid/pull/18154)
-- `com.google.code.findbugs` to `3.0.2` [#18154](https://github.com/apache/druid/pull/18154)
-- `log4j-slf4j` updated to `log4j-slf4j2` [#18154](https://github.com/apache/druid/pull/18154)
-- `snappy-java` to `1.1.10.7` [#18154](https://github.com/apache/druid/pull/18154)
-- `httpcore` to `4.4.16` [#18154](https://github.com/apache/druid/pull/18154)
-- `asm` to `9.8` [#18154](https://github.com/apache/druid/pull/18154)
-- `async-http-client` to `3.0.2` [#18154](https://github.com/apache/druid/pull/18154)
-- `plexus-utils` to `3.1.0` [#18154](https://github.com/apache/druid/pull/18154)
-- `equalsverifier` to `3.15.8` [#18154](https://github.com/apache/druid/pull/18154)
-- `value-annotations` to `2.10.1` [#18154](https://github.com/apache/druid/pull/18154)
-- `form-data` to `4.0.4` [#18310](https://github.com/apache/druid/pull/18310)
+Druid 39.0.0 includes a variety of updates to dependencies such as Calcite. For a full list, see the [Area - Dependencies label](https://github.com/apache/druid/milestone/69?closed=1&q=state%3Aclosed+milestone-number%3A69+archived%3Afalse+sort%3Amilestone_prio-desc+label%3A%22Area+-+Dependencies%22) in the milestone.
