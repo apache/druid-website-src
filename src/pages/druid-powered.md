@@ -951,7 +951,7 @@ We process thousands of millions of rows of data to serve our machine learning m
 
 ## Wordfully
 
-[Wordfully](https://wordfully.ai) is an AI writing assistant for grammar correction, rephrasing, and word definitions. It uses Apache Druid.
+[Wordfully](https://wordfully.ai) is an AI writing assistant for grammar correction, rephrasing, and word definitions. It uses Apache Druid to ingest extension telemetry and writing events such as accepted corrections and rephrase requests, and to query product usage and service latency for on-premise wordfully installation.
 
 ## Xiaomi
 
