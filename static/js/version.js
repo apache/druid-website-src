@@ -24,22 +24,20 @@ Used by
  * limitations under the License.
  */
 
- 
 
 const Releases = [
   {
-    version: "27.0.0",
-    date: "Aug 10 2023",
+    version: "39.0.0",
+    date: "Nov 19 2026"
   },
   {
-    version: "26.0.0",
-    date: "May 23 2023",
+    version: "38.0.0",
+    date: "Oct 1 2026"
   },
   {
-    version: "25.0.2",
-    date: "Jan 4 2023",
+    version: "37.0.0",
+    date: "May 8 2026"
   }
+]
 
-  ]
-
-  module.exports.Releases = Releases;
+module.exports.Releases = Releases;

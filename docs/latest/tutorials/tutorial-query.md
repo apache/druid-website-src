@@ -24,7 +24,7 @@ sidebar_label: Query data
   -->
 
 
-This tutorial demonstrates how to query data in Apache Druid using SQL.  
+This tutorial demonstrates how to query data in Apache&circledR; Druid using SQL.  
 
 It assumes that you've completed the [Quickstart](../tutorials/index.md) 
 or one of the following tutorials, since we'll query datasources that you would have created
@@ -32,7 +32,6 @@ by following one of them:
 
 * [Load a file](../tutorials/tutorial-batch.md)
 * [Load stream data from Kafka](../tutorials/tutorial-kafka.md)
-* [Load a file using Hadoop](../tutorials/tutorial-batch-hadoop.md)
 
 There are various ways to run Druid SQL queries: from the web console, using a command line utility
 and by posting the query by HTTP. We'll look at each of these. 
@@ -143,7 +142,7 @@ from the command line or over HTTP.
 :::
 
 
-9. Finally, click  `...`  and **Edit context** to see how you can add additional parameters controlling the execution of the query execution. In the field, enter query context options as JSON key-value pairs, as described in [Context flags](../querying/query-context.md).  
+9. Finally, click  `...`  and **Edit context** to see how you can add additional parameters controlling the execution of the query execution. In the field, enter query context options as JSON key-value pairs, as described in [Set query context](../querying/query-context.md#web-console).
 
 That's it! We've built a simple query using some of the query builder features built into the web console. The following
 sections provide a few more example queries you can try.

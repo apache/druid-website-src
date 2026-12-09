@@ -27,7 +27,7 @@ import TabItem from '@theme/TabItem';
   ~ under the License.
   -->
 
-This document describes the API endpoints for task retrieval, submission, and deletion for Apache Druid. Tasks are individual jobs performed by Druid to complete operations such as ingestion, querying, and compaction.
+This document describes the API endpoints for task retrieval, submission, and deletion for Apache&circledR; Druid. Tasks are individual jobs performed by Druid to complete operations such as ingestion, querying, and compaction.
 
 In this topic, `http://ROUTER_IP:ROUTER_PORT` is a placeholder for the Router service address and port. For example, on the quickstart configuration, use `http://localhost:8888`.
 
@@ -39,7 +39,7 @@ Retrieves an array of all tasks in the Druid cluster. Each task object includes 
 
 #### URL
 
-<code class="getAPI">GET</code> <code>/druid/indexer/v1/tasks</code>
+`GET` `/druid/indexer/v1/tasks`
 
 #### Query parameters
 
@@ -59,15 +59,24 @@ The endpoint supports a set of optional query parameters to filter results.
 
 <TabItem value="1" label="200 SUCCESS">
 
+
+<br/>
+
 *Successfully retrieved list of tasks*
 
 </TabItem>
 <TabItem value="2" label="400 BAD REQUEST">
 
+
+<br/>
+
 *Invalid `state` query parameter value*
 
 </TabItem>
 <TabItem value="3" label="500 SERVER ERROR">
+
+
+<br/>
 
 *Invalid query parameter*
 
@@ -109,7 +118,7 @@ Host: http://ROUTER_IP:ROUTER_PORT
 #### Sample response
 
 <details>
-  <summary>Click to show sample response</summary>
+  <summary>View the response</summary>
 
   ```json
   [
@@ -178,7 +187,7 @@ Retrieves an array of completed tasks in the Druid cluster. This is functionally
 
 #### URL
 
-<code class="getAPI">GET</code> <code>/druid/indexer/v1/completeTasks</code>
+`GET` `/druid/indexer/v1/completeTasks`
 
 #### Query parameters
 
@@ -197,10 +206,16 @@ The endpoint supports a set of optional query parameters to filter results.
 
 <TabItem value="6" label="200 SUCCESS">
 
+
+<br/>
+
 *Successfully retrieved list of complete tasks*
 
 </TabItem>
 <TabItem value="7" label="404 NOT FOUND">
+
+
+<br/>
 
 *Request sent to incorrect service*
 
@@ -235,7 +250,7 @@ Host: http://ROUTER_IP:ROUTER_PORT
 #### Sample response
 
 <details>
-  <summary>Click to show sample response</summary>
+  <summary>View the response</summary>
 
   ```json
   [
@@ -286,7 +301,7 @@ Retrieves an array of running task objects in the Druid cluster. It is functiona
 
 #### URL
 
-<code class="getAPI">GET</code> <code>/druid/indexer/v1/runningTasks</code>
+`GET` `/druid/indexer/v1/runningTasks`
 
 #### Query parameters
 
@@ -304,6 +319,9 @@ The endpoint supports a set of optional query parameters to filter results.
 <Tabs>
 
 <TabItem value="10" label="200 SUCCESS">
+
+
+<br/>
 
 *Successfully retrieved list of running tasks*
 
@@ -339,7 +357,7 @@ Host: http://ROUTER_IP:ROUTER_PORT
 #### Sample response
 
 <details>
-  <summary>Click to show sample response</summary>
+  <summary>View the response</summary>
 
   ```json
   [
@@ -372,7 +390,7 @@ Retrieves an array of waiting tasks in the Druid cluster. It is functionally equ
 
 #### URL
 
-<code class="getAPI">GET</code> <code>/druid/indexer/v1/waitingTasks</code>
+`GET` `/druid/indexer/v1/waitingTasks`
 
 #### Query parameters
 
@@ -390,6 +408,9 @@ The endpoint supports a set of optional query parameters to filter results.
 <Tabs>
 
 <TabItem value="13" label="200 SUCCESS">
+
+
+<br/>
 
 *Successfully retrieved list of waiting tasks*
 
@@ -424,7 +445,7 @@ Host: http://ROUTER_IP:ROUTER_PORT
 #### Sample response
 
 <details>
-  <summary>Click to show sample response</summary>
+  <summary>View the response</summary>
 
   ```json
   [
@@ -493,7 +514,7 @@ Retrieves an array of pending tasks in the Druid cluster. It is functionally equ
 
 #### URL
 
-<code class="getAPI">GET</code> <code>/druid/indexer/v1/pendingTasks</code>
+`GET` `/druid/indexer/v1/pendingTasks`
 
 #### Query parameters
 
@@ -511,6 +532,9 @@ The endpoint supports a set of optional query parameters to filter results.
 <Tabs>
 
 <TabItem value="16" label="200 SUCCESS">
+
+
+<br/>
 
 *Successfully retrieved list of pending tasks*
 
@@ -545,7 +569,7 @@ Host: http://ROUTER_IP:ROUTER_PORT
 #### Sample response
 
 <details>
-  <summary>Click to show sample response</summary>
+  <summary>View the response</summary>
 
   ```json
   [
@@ -596,7 +620,7 @@ Retrieves the payload of a task given the task ID. It returns a JSON object with
 
 #### URL
 
-<code class="getAPI">GET</code> <code>/druid/indexer/v1/task/:taskId</code>
+`GET` `/druid/indexer/v1/task/{taskId}`
 
 #### Responses
 
@@ -604,10 +628,16 @@ Retrieves the payload of a task given the task ID. It returns a JSON object with
 
 <TabItem value="19" label="200 SUCCESS">
 
+
+<br/>
+
 *Successfully retrieved payload of task*
 
 </TabItem>
 <TabItem value="20" label="404 NOT FOUND">
+
+
+<br/>
 
 *Cannot find task with ID*
 
@@ -645,7 +675,7 @@ Host: http://ROUTER_IP:ROUTER_PORT
 #### Sample response
 
 <details>
-  <summary>Click to show sample response</summary>
+  <summary>View the response</summary>
 
   ```json
   {
@@ -719,10 +749,7 @@ Host: http://ROUTER_IP:ROUTER_PORT
                     "filter": "wikiticker-2015-09-12-sampled.json.gz"
                 },
                 "inputFormat": {
-                    "type": "json",
-                    "keepNullColumns": false,
-                    "assumeNewlineDelimited": false,
-                    "useJsonNodeReader": false
+                    "type": "json"
                 },
                 "appendToExisting": false,
                 "dropExisting": false
@@ -805,7 +832,7 @@ Retrieves the status of a task given the task ID. It returns a JSON object with 
 
 #### URL
 
-<code class="getAPI">GET</code> <code>/druid/indexer/v1/task/:taskId/status</code>
+`GET` `/druid/indexer/v1/task/{taskId}/status`
 
 #### Responses
 
@@ -813,10 +840,16 @@ Retrieves the status of a task given the task ID. It returns a JSON object with 
 
 <TabItem value="23" label="200 SUCCESS">
 
+
+<br/>
+
 *Successfully retrieved task status*
 
 </TabItem>
 <TabItem value="24" label="404 NOT FOUND">
+
+
+<br/>
 
 *Cannot find task with ID*
 
@@ -854,24 +887,24 @@ Host: http://ROUTER_IP:ROUTER_PORT
 #### Sample response
 
 <details>
-  <summary>Click to show sample response</summary>
+  <summary>View the response</summary>
 
   ```json
   {
-    'task': 'query-223549f8-b993-4483-b028-1b0d54713cad',
-    'status': {
-      'id': 'query-223549f8-b993-4483-b028-1b0d54713cad',
-      'groupId': 'query-223549f8-b993-4483-b028-1b0d54713cad',
-      'type': 'query_controller',
-      'createdTime': '2023-06-22T22:11:28.367Z',
-      'queueInsertionTime': '1970-01-01T00:00:00.000Z',
-      'statusCode': 'RUNNING',
-      'status': 'RUNNING',
-      'runnerStatusCode': 'RUNNING',
-      'duration': -1,
-      'location': {'host': 'localhost', 'port': 8100, 'tlsPort': -1},
-      'dataSource': 'wikipedia_api',
-      'errorMsg': None
+    "task": "query-223549f8-b993-4483-b028-1b0d54713cad",
+    "status": {
+      "id": "query-223549f8-b993-4483-b028-1b0d54713cad",
+      "groupId": "query-223549f8-b993-4483-b028-1b0d54713cad",
+      "type": "query_controller",
+      "createdTime": "2023-06-22T22:11:28.367Z",
+      "queueInsertionTime": "1970-01-01T00:00:00.000Z",
+      "statusCode": "RUNNING",
+      "status": "RUNNING",
+      "runnerStatusCode": "RUNNING",
+      "duration": -1,
+      "location": {"host": "localhost", "port": 8100, "tlsPort": -1},
+      "dataSource": "wikipedia_api",
+      "errorMsg": null
     }
   }
   ```
@@ -881,24 +914,26 @@ Host: http://ROUTER_IP:ROUTER_PORT
 ### Get task segments
 
 :::info
- This API is deprecated and will be removed in future releases.
+ This API is not supported anymore and always returns a 404 response.
+ Use the metric `segment/added/bytes` instead to identify the segment IDs committed by a task.
 :::
-
-Retrieves information about segments generated by the task given the task ID. To hit this endpoint, make sure to enable the audit log config on the Overlord with `druid.indexer.auditLog.enabled = true`.
-
-In addition to enabling audit logs, configure a cleanup strategy to prevent overloading the metadata store with old audit logs which may cause performance issues. To enable automated cleanup of audit logs on the Coordinator, set `druid.coordinator.kill.audit.on`. You may also manually export the audit logs to external storage. For more information, see [Audit records](../operations/clean-metadata-store.md#audit-records).
 
 #### URL
 
-<code class="getAPI">GET</code> <code>/druid/indexer/v1/task/:taskId/segments</code>
+`GET` `/druid/indexer/v1/task/{taskId}/segments`
 
 #### Responses
 
 <Tabs>
 
-<TabItem value="27" label="200 SUCCESS">
+<TabItem value="27" label="404 NOT FOUND">
 
-*Successfully retrieved task segments*
+
+```json
+{
+  "error": "Segment IDs committed by a task action are not persisted anymore. Use the metric 'segment/added/bytes' to identify the segments created by a task."
+}
+```
 
 </TabItem>
 </Tabs>
@@ -942,7 +977,7 @@ Task logs are automatically retrieved from the Middle Manager/Indexer or in long
 
 #### URL
 
-<code class="getAPI">GET</code> <code>/druid/indexer/v1/task/:taskId/log</code>
+`GET` `/druid/indexer/v1/task/{taskId}/log`
 
 #### Query parameters
 
@@ -955,6 +990,9 @@ Task logs are automatically retrieved from the Middle Manager/Indexer or in long
 <Tabs>
 
 <TabItem value="30" label="200 SUCCESS">
+
+
+<br/>
 
 *Successfully retrieved task log*
 
@@ -991,7 +1029,7 @@ Host: http://ROUTER_IP:ROUTER_PORT
 #### Sample response
 
 <details>
-  <summary>Click to show sample response</summary>
+  <summary>View the response</summary>
 
   ```json
     2023-07-03T22:11:17,891 INFO [qtp1251996697-122] org.apache.druid.indexing.seekablestream.SeekableStreamIndexTaskRunner - Sequence[index_kafka_social_media_0e905aa31037879_0] end offsets updated from [{0=9223372036854775807}] to [{0=230985}].
@@ -1021,9 +1059,9 @@ Host: http://ROUTER_IP:ROUTER_PORT
     2023-07-03T22:11:17,933 INFO [task-runner-0-priority-0] org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
     2023-07-03T22:11:17,933 INFO [task-runner-0-priority-0] org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
     2023-07-03T22:11:17,935 INFO [task-runner-0-priority-0] org.apache.kafka.common.utils.AppInfoParser - App info kafka.consumer for consumer-kafka-supervisor-dcanhmig-1 unregistered
-    2023-07-03T22:11:17,936 INFO [task-runner-0-priority-0] org.apache.druid.curator.announcement.Announcer - Unannouncing [/druid/internal-discovery/PEON/localhost:8100]
+    2023-07-03T22:11:17,936 INFO [task-runner-0-priority-0] org.apache.druid.curator.announcement.PathChildrenAnnouncer - Unannouncing [/druid/internal-discovery/PEON/localhost:8100]
     2023-07-03T22:11:17,972 INFO [task-runner-0-priority-0] org.apache.druid.curator.discovery.CuratorDruidNodeAnnouncer - Unannounced self [{"druidNode":{"service":"druid/middleManager","host":"localhost","bindOnHost":false,"plaintextPort":8100,"port":-1,"tlsPort":-1,"enablePlaintextPort":true,"enableTlsPort":false},"nodeType":"peon","services":{"dataNodeService":{"type":"dataNodeService","tier":"_default_tier","maxSize":0,"type":"indexer-executor","serverType":"indexer-executor","priority":0},"lookupNodeService":{"type":"lookupNodeService","lookupTier":"__default"}}}].
-    2023-07-03T22:11:17,972 INFO [task-runner-0-priority-0] org.apache.druid.curator.announcement.Announcer - Unannouncing [/druid/announcements/localhost:8100]
+    2023-07-03T22:11:17,972 INFO [task-runner-0-priority-0] org.apache.druid.curator.announcement.PathChildrenAnnouncer - Unannouncing [/druid/announcements/localhost:8100]
     2023-07-03T22:11:17,996 INFO [task-runner-0-priority-0] org.apache.druid.indexing.worker.executor.ExecutorLifecycle - Task completed with status: {
     "id" : "index_kafka_social_media_0e905aa31037879_nommnaeg",
     "status" : "SUCCESS",
@@ -1041,7 +1079,6 @@ Host: http://ROUTER_IP:ROUTER_PORT
     2023-07-03T22:11:18,009 INFO [main] org.eclipse.jetty.server.session - node0 Stopped scavenging
     2023-07-03T22:11:18,012 INFO [main] org.eclipse.jetty.server.handler.ContextHandler - Stopped o.e.j.s.ServletContextHandler@742aa00a{/,null,STOPPED}
     2023-07-03T22:11:18,014 INFO [main] org.apache.druid.java.util.common.lifecycle.Lifecycle - Stopping lifecycle [module] stage [NORMAL]
-    2023-07-03T22:11:18,014 INFO [main] org.apache.druid.server.coordination.ZkCoordinator - Stopping ZkCoordinator for [DruidServerMetadata{name='localhost:8100', hostAndPort='localhost:8100', hostAndTlsPort='null', maxSize=0, tier='_default_tier', type=indexer-executor, priority=0}]
     2023-07-03T22:11:18,014 INFO [main] org.apache.druid.server.coordination.SegmentLoadDropHandler - Stopping...
     2023-07-03T22:11:18,014 INFO [main] org.apache.druid.server.coordination.SegmentLoadDropHandler - Stopped.
     2023-07-03T22:11:18,014 INFO [main] org.apache.druid.indexing.overlord.SingleTaskBackgroundRunner - Starting graceful shutdown of task[index_kafka_social_media_0e905aa31037879_nommnaeg].
@@ -1063,13 +1100,16 @@ Retrieves a [task completion report](../ingestion/tasks.md#task-reports) for a t
 
 #### URL
 
-<code class="getAPI">GET</code> <code>/druid/indexer/v1/task/:taskId/reports</code>
+`GET` `/druid/indexer/v1/task/{taskId}/reports`
 
 #### Responses
 
 <Tabs>
 
 <TabItem value="33" label="200 SUCCESS">
+
+
+<br/>
 
 *Successfully retrieved task report*
 
@@ -1106,7 +1146,7 @@ Host: http://ROUTER_IP:ROUTER_PORT
 #### Sample response
 
 <details>
-  <summary>Click to show sample response</summary>
+  <summary>View the response</summary>
 
   ```json
   {
@@ -1152,7 +1192,7 @@ Note that for most batch ingestion use cases, you should use the [SQL-ingestion 
 
 #### URL
 
-<code class="postAPI">POST</code> <code>/druid/indexer/v1/task</code>
+`POST` `/druid/indexer/v1/task`
 
 #### Responses
 
@@ -1160,20 +1200,32 @@ Note that for most batch ingestion use cases, you should use the [SQL-ingestion 
 
 <TabItem value="36" label="200 SUCCESS">
 
+
+<br/>
+
 *Successfully submitted task*
 
 </TabItem>
 <TabItem value="37" label="400 BAD REQUEST">
+
+
+<br/>
 
 *Missing information in query*
 
 </TabItem>
 <TabItem value="38" label="415 UNSUPPORTED MEDIA TYPE">
 
+
+<br/>
+
 *Incorrect request body media type*
 
 </TabItem>
 <TabItem value="39" label="500 Server Error">
+
+
+<br/>
 
 *Unexpected token or characters in request body*
 
@@ -1294,7 +1346,7 @@ Content-Length: 952
 #### Sample response
 
 <details>
-  <summary>Click to show sample response</summary>
+  <summary>View the response</summary>
 
   ```json
   {
@@ -1310,7 +1362,7 @@ Shuts down a task if it not already complete. Returns a JSON object with the ID 
 
 #### URL
 
-<code class="postAPI">POST</code> <code>/druid/indexer/v1/task/:taskId/shutdown</code>
+`POST` `/druid/indexer/v1/task/{taskId}/shutdown`
 
 #### Responses
 
@@ -1318,10 +1370,16 @@ Shuts down a task if it not already complete. Returns a JSON object with the ID 
 
 <TabItem value="42" label="200 SUCCESS">
 
+
+<br/>
+
 *Successfully shut down task*
 
 </TabItem>
 <TabItem value="43" label="404 NOT FOUND">
+
+
+<br/>
 
 *Cannot find task with ID or task is no longer running*
 
@@ -1358,11 +1416,11 @@ Host: http://ROUTER_IP:ROUTER_PORT
 #### Sample response
 
 <details>
-  <summary>Click to show sample response</summary>
+  <summary>View the response</summary>
 
   ```json
   {
-    'task': 'query-577a83dd-a14e-4380-bd01-c942b781236b'
+    "task": "query-577a83dd-a14e-4380-bd01-c942b781236b"
   }
   ```
 
@@ -1374,7 +1432,7 @@ Shuts down all tasks for a specified datasource. If successful, it returns a JSO
 
 #### URL
 
-<code class="postAPI">POST</code> <code>/druid/indexer/v1/datasources/:datasource/shutdownAllTasks</code>
+`POST` `/druid/indexer/v1/datasources/{datasource}/shutdownAllTasks`
 
 #### Responses
 
@@ -1382,10 +1440,16 @@ Shuts down all tasks for a specified datasource. If successful, it returns a JSO
 
 <TabItem value="46" label="200 SUCCESS">
 
+
+<br/>
+
 *Successfully shut down tasks*
 
 </TabItem>
 <TabItem value="47" label="404 NOT FOUND">
+
+
+<br/>
 
 *Error or datasource does not have a running task*
 
@@ -1422,7 +1486,7 @@ Host: http://ROUTER_IP:ROUTER_PORT
 #### Sample response
 
 <details>
-  <summary>Click to show sample response</summary>
+  <summary>View the response</summary>
 
   ```json
   {
@@ -1440,7 +1504,7 @@ Retrieves list of task status objects for list of task ID strings in request bod
 
 #### URL
 
-<code class="postAPI">POST</code> <code>/druid/indexer/v1/taskStatus</code>
+`POST` `/druid/indexer/v1/taskStatus`
 
 #### Responses
 
@@ -1448,10 +1512,16 @@ Retrieves list of task status objects for list of task ID strings in request bod
 
 <TabItem value="50" label="200 SUCCESS">
 
+
+<br/>
+
 *Successfully retrieved status objects*
 
 </TabItem>
 <TabItem value="51" label="415 UNSUPPORTED MEDIA TYPE">
+
+
+<br/>
 
 *Missing request body or incorrect request body type*
 
@@ -1495,7 +1565,7 @@ Content-Length: 134
 #### Sample response
 
 <details>
-  <summary>Click to show sample response</summary>
+  <summary>View the response</summary>
 
   ```json
   {
@@ -1530,18 +1600,21 @@ Content-Length: 134
 
 Manually clean up pending segments table in metadata storage for `datasource`. It returns a JSON object response with
 `numDeleted` for the number of rows deleted from the pending segments table. This API is used by the
-`druid.coordinator.kill.pendingSegments.on` [Coordinator setting](../configuration/index.md#coordinator-operation)
+`druid.coordinator.kill.pendingSegments.on` [Coordinator setting](../configuration/index.md#data-management)
 which automates this operation to perform periodically.
 
 #### URL
 
-<code class="deleteAPI">DELETE</code> <code>/druid/indexer/v1/pendingSegments/:datasource</code>
+`DELETE` `/druid/indexer/v1/pendingSegments/{datasource}`
 
 #### Responses
 
 <Tabs>
 
 <TabItem value="54" label="200 SUCCESS">
+
+
+<br/>
 
 *Successfully deleted pending segments*
 
@@ -1578,7 +1651,7 @@ Host: http://ROUTER_IP:ROUTER_PORT
 #### Sample response
 
 <details>
-  <summary>Click to show sample response</summary>
+  <summary>View the response</summary>
 
   ```json
   {

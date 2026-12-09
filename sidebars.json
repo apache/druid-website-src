@@ -1,44 +1,85 @@
 {
-  "docs": {
-    "Getting started": [
-      "design/index",
-      "tutorials/index",
+  "docs": [
+    "design/index",
+    {"type": "category",
+    "label": "Getting started",
+    "link": {
+      "type": "doc",
+      "id": "tutorials/index"
+    },
+    "items":[
       "operations/single-server",
-      "tutorials/cluster"
-    ],
-    "Tutorials": [
-      "tutorials/tutorial-msq-extern",
-      "tutorials/tutorial-kafka",
-      "tutorials/tutorial-batch-hadoop",
-      "tutorials/tutorial-query",
-      "tutorials/tutorial-rollup",
-      "tutorials/tutorial-sketches-theta",
-      "tutorials/tutorial-retention",
-      "tutorials/tutorial-update-data",
-      "tutorials/tutorial-compaction",
-      "tutorials/tutorial-delete-data",
-      "tutorials/tutorial-ingestion-spec",
-      "tutorials/tutorial-transform-spec",
-      "tutorials/tutorial-msq-convert-spec",
       "tutorials/docker",
-      "tutorials/tutorial-kerberos-hadoop",
-      "tutorials/tutorial-sql-query-view",
-      "tutorials/tutorial-unnest-arrays",
-      "tutorials/tutorial-query-deep-storage",
-      "tutorials/tutorial-jupyter-index",
-      "tutorials/tutorial-jupyter-docker",
-      "tutorials/tutorial-jdbc"
-    ],
-    "Design": [
+      "tutorials/cluster",
+      {"type": "category",
+      "label": "Ingestion tutorials",
+      "items": [
+        "tutorials/tutorial-msq-extern",
+        "tutorials/tutorial-kafka",
+        "tutorials/tutorial-rollup",
+        "tutorials/tutorial-ingestion-spec",
+        "tutorials/tutorial-transform",
+        "tutorials/tutorial-msq-convert-spec"
+              ]},
+      {"type": "category",
+       "label": "Data management tutorials",
+       "items": [
+        "tutorials/tutorial-retention",
+        "tutorials/tutorial-append-data",
+        "tutorials/tutorial-update-data",
+        "tutorials/tutorial-compaction",
+        "tutorials/tutorial-delete-data",
+        "tutorials/tutorial-latest-by"]
+       },
+      {"type": "category",
+        "label": "Querying tutorials",
+        "items": [  
+          "tutorials/tutorial-query",
+          "tutorials/tutorial-sql-query-view",
+          "tutorials/tutorial-unnest-arrays",
+          "tutorials/tutorial-query-deep-storage",
+          "tutorials/tutorial-latest-by",
+          "tutorials/tutorial-extern"]
+      },
+    "tutorials/tutorial-sketches-theta",
+    "tutorials/tutorial-jdbc",
+    {"type": "category",
+    "label": "Other tutorials",
+    "items": ["tutorials/tutorial-kerberos-hadoop"]
+    }]
+}
+    ,
+    {"type": "category",
+    "label":"Design",
+    "items": [
       "design/architecture",
+      {
+        "type": "category",
+        "label": "Services",
+        "items": [
+          "design/coordinator",
+          "design/overlord",
+          "design/broker",
+          "design/router",
+          "design/historical",
+          "design/middlemanager",
+          "design/peons",
+          "design/indexer"
+        ]
+      },
+      "design/storage",
       "design/segments",
-      "design/processes",
       "design/deep-storage",
       "design/metadata-storage",
       "design/zookeeper"
-    ],
-    "Ingestion": [
-      "ingestion/index",
+    ]},
+    {"type": "category",
+    "label": "Ingestion",
+    "link": {
+      "type": "doc",
+      "id": "ingestion/index"
+    },
+    "items":[
       {
         "type": "category",
         "label": "Ingestion concepts",
@@ -67,54 +108,81 @@
         "type": "category",
         "label": "Streaming",
         "items": [
-          "development/extensions-core/kafka-ingestion",
-          "development/extensions-core/kafka-supervisor-reference",
-          "development/extensions-core/kafka-supervisor-operations",
-          "development/extensions-core/kinesis-ingestion"
+          "ingestion/streaming",
+          "ingestion/supervisor",
+          "ingestion/kafka-ingestion",
+          "ingestion/kinesis-ingestion"
         ]
       },
       {
         "type": "category",
         "label": "Classic batch",
         "items": [
-          "ingestion/native-batch",
-          "ingestion/hadoop"
+          "ingestion/native-batch"
         ]
       },
       "ingestion/ingestion-spec",
       "ingestion/schema-design",
+      "ingestion/concurrent-append-replace",
       "ingestion/faq"
-    ],
-    "Data management": [
-      "data-management/index",
+    ]
+    },
+    {"type":"category",
+    "label": "Data management" ,
+    "link": {
+      "type": "doc",
+      "id": "data-management/index"
+    },
+    "items": [
       "data-management/update",
       "data-management/delete",
       "data-management/schema-changes",
-      "data-management/compaction",
-      "data-management/automatic-compaction"
-    ],
-    "Querying": [
+      {
+        "type": "category",
+        "label": "Compaction",
+        "link": {
+           "type": "doc",
+           "id": "data-management/compaction"
+        },
+        "items": [
+           "data-management/automatic-compaction",
+           "data-management/manual-compaction",
+           "data-management/cascading-reindexing"
+         ]
+       }
+    ]},
+    {
+      "type":"category",
+      "label": "Querying",
+      "items": [
       {
         "type": "category",
         "label": "Druid SQL",
         "items": [
           "querying/sql",
+          "querying/sql-functions",
+          "querying/tips-good-queries",
           "querying/query-deep-storage",
           "querying/sql-data-types",
           "querying/sql-operators",
           "querying/sql-scalar",
           "querying/sql-aggregations",
+          "querying/sql-window-functions",
           "querying/sql-array-functions",
           "querying/sql-multivalue-string-functions",
           "querying/sql-json-functions",
-          "querying/sql-functions",
           "querying/sql-query-context",
           "querying/sql-metadata-tables",
-          "querying/sql-translation"
+          "querying/sql-translation",
+          "querying/sql-jdbc",
+          "querying/sql-jdbc-avatica"
         ]
       },
       "querying/querying",
+      "querying/query-processing",
+      "querying/projections",      
       "querying/query-execution",
+      "querying/dart",
       "querying/troubleshooting",
       {
         "type": "category",
@@ -122,16 +190,26 @@
         "items": [
           "querying/datasource",
           "querying/joins",
-          "querying/lookups",
+          {"type": "category",
+          "label": "Lookups",
+           "link": {
+           "type": "doc",
+           "id": "querying/lookups"
+           },
+           "items":[
+            "querying/lookups-cached-global",
+            "querying/kafka-extraction-namespace"
+           ]},
           "querying/multi-value-dimensions",
+          "querying/arrays",
           "querying/nested-columns",
           "querying/multitenancy",
           "querying/caching",
           "querying/using-caching",
-          "querying/query-context"
+          "querying/query-context",
+          "querying/query-context-reference"
         ]
       },
-
       {
         "type": "category",
         "label": "Native query types",
@@ -164,9 +242,14 @@
           "querying/geo"
         ]
       }
-    ],
-    "API reference":[
-      "api-reference/api-reference",
+    ]},
+    { "type": "category",
+    "label": "API reference",
+    "link": {
+      "type": "doc",
+      "id": "api-reference/api-reference"
+    },
+    "items":[
       {
         "type": "category",
         "label": "HTTP APIs",
@@ -184,22 +267,25 @@
           "api-reference/dynamic-configuration-api",
           "api-reference/legacy-metadata-api"
         ]
-      },
-      {
-        "type": "category",
-        "label": "Java APIs",
-        "items": [
-          "api-reference/sql-jdbc"
-        ]
       }
-
-    ],
-    "Configuration": [
-      "configuration/index",
+    ]
+    },
+    {"type":"category",
+    "label":"Configuration",
+    "link": {
+      "type": "doc",
+      "id": "configuration/index"
+    },
+    "items":[
       "configuration/extensions",
       "configuration/logging"
-    ],
-    "Operations": [
+    ]
+  },
+    {
+      "type":"category",
+    "label": "Operations",
+    "items":[
+      "api-reference/automatic-compaction-api",
       "operations/web-console",
       "operations/java",
       "operations/durable-storage",
@@ -239,7 +325,6 @@
       "operations/rolling-updates",
       "operations/rule-configuration",
       "operations/migrate-from-firehose",
-      "operations/other-hadoop",
       {
         "type": "category",
         "label": "Misc",
@@ -250,22 +335,48 @@
           "operations/pull-deps",
           "operations/deep-storage-migration",
           "operations/export-metadata",
-          "operations/metadata-migration",
-          "operations/use_sbt_to_build_fat_jar"
+          "operations/metadata-migration"
         ]
       }
-    ],
-    "Development": [
-      "development/overview",
+    ]},
+    {
+      "type":"category",
+      "label": "Development",
+      "link": {
+        "type": "doc",
+        "id": "development/overview"
+      },
+      "items": [
       "development/modules",
       "development/javascript",
       "development/build",
       "development/versioning",
       "development/contribute-to-docs",
       "development/experimental"
-    ],
-    "Misc": [
-      "misc/papers-and-talks"
     ]
-  }
+  },
+  {"type":"category",
+  "label": "Release info",
+  "items":
+  [
+    "release-info/release-notes",
+    "release-info/upgrade-notes",
+    {
+      "type": "category",
+      "label": "Migration guides",
+      "link": {
+        "type": "doc",
+        "id": "release-info/migration-guide"
+      },
+      "items": [
+        "release-info/migr-mvd-array",
+        "release-info/migr-front-coded-dict",
+        "release-info/migr-subquery-limit",
+        "release-info/migr-ansi-sql-null"
+        
+      ]
+    }
+  ]},
+  "misc/papers-and-talks"
+  ]
 }

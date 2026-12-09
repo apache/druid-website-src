@@ -23,7 +23,7 @@ title: "Authentication and Authorization"
   -->
 
 
-This document describes non-extension specific Apache Druid authentication and authorization configurations.
+This document describes non-extension specific Apache&circledR; Druid authentication and authorization configurations.
 
 |Property|Type|Description|Default|Required|
 |--------|-----------|--------|--------|--------|
@@ -54,7 +54,11 @@ Druid includes two built-in Authenticators, one of which is used for the default
 
 ### AllowAll authenticator
 
-This built-in Authenticator authenticates all requests, and always directs them to an Authorizer named "allowAll". It is not intended to be used for anything other than the default unsecured configuration.
+This built-in Authenticator authenticates all requests, and always directs them to an Authorizer named `allowAll`. It's not intended to be used for anything other than the default unsecured configuration.
+
+```properties
+druid.auth.authorizer.allowAll.type=allowAll
+```
 
 ### Anonymous authenticator
 
@@ -131,7 +135,7 @@ druid.auth.authorizers=["basic"]
 
 Only a single Authorizer will authorize any given request.
 
-Druid includes one built in authorizer:
+Druid includes one built-in authorizer:
 
 ### AllowAll authorizer
 

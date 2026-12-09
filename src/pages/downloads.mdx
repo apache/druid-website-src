@@ -4,12 +4,6 @@ title: Download
 
 import { Releases } from "../../static/js/version";
 
-<div class="simple-header">
-  <div class="container">
-    <h1>Download</h1>
-  </div>
-</div>
-
 ## Latest release
 
 <p>The latest Apache Druid stable release is {Releases[0].version}.</p>
@@ -22,10 +16,8 @@ import { Releases } from "../../static/js/version";
 <ul>
 <li>Release date: {Releases[0].date}</li>
 <li>Binary download: <a href={ `https://www.apache.org/dyn/closer.cgi?path=/druid/${Releases[0].version}/apache-druid-${Releases[0].version}-bin.tar.gz`}>apache-druid-{Releases[0].version}-bin.tar.gz</a> (<a href={ `https://www.apache.org/dist/druid/${Releases[0].version}/apache-druid-${Releases[0].version}-bin.tar.gz.sha512`}>sha512</a>, <a href={ `https://www.apache.org/dist/druid/${Releases[0].version}/apache-druid-${Releases[0].version}-bin.tar.gz.asc`}>pgp</a>)</li>
-<li>Source download: <a href={ `https://www.apache.org/dyn/closer.cgi?path=/druid/${Releases[0].version}/apache-druid-${Releases[0].version}-src.tar.gz`}>apache-druid-{Releases[0].version}-bin.tar.gz</a> (<a href={ `https://www.apache.org/dist/druid/${Releases[0].version}/apache-druid-${Releases[0].version}-src.tar.gz.sha512`}>sha512</a>, <a href={ `https://www.apache.org/dist/druid/${Releases[0].version}/apache-druid-${Releases[0].version}-src.tar.gz.asc`}>pgp</a>)</li>
-<li>Hadoop3 compatible artifacts (use these only if you use Hadoop3 with your Druid cluster):
-  <ul><li>Binary download: <a href={ `https://www.apache.org/dyn/closer.cgi?path=/druid/${Releases[0].version}/apache-druid-${Releases[0].version}-hadoop3-bin.tar.gz`}>apache-druid-{Releases[0].version}-bin.tar.gz</a> (<a href={ `https://www.apache.org/dist/druid/${Releases[0].version}/apache-druid-${Releases[0].version}-hadoop3-bin.tar.gz.sha512`}>sha512</a>, <a href={ `https://www.apache.org/dist/druid/${Releases[0].version}/apache-druid-${Releases[0].version}-hadoop3-bin.tar.gz.asc`}>pgp</a>)</li></ul>
-  </li>
+<li>Source download: <a href={ `https://www.apache.org/dyn/closer.cgi?path=/druid/${Releases[0].version}/apache-druid-${Releases[0].version}-src.tar.gz`}>apache-druid-{Releases[0].version}-src.tar.gz</a> (<a href={ `https://www.apache.org/dist/druid/${Releases[0].version}/apache-druid-${Releases[0].version}-src.tar.gz.sha512`}>sha512</a>, <a href={ `https://www.apache.org/dist/druid/${Releases[0].version}/apache-druid-${Releases[0].version}-src.tar.gz.asc`}>pgp</a>)</li>
+
 <li>Release notes: <a href={ `https://github.com/apache/druid/releases/tag/druid-${Releases[0].version}`}>{Releases[0].version}</a></li>
 </ul>
 
@@ -54,14 +46,14 @@ Previous discussions are available in the [Apache Mail Archives](https://lists.a
 
 ## Older releases
 
-The previous major release branch of Apache Druid was 24.0.2.
+<p>The previous major release branch of Apache Druid was {Releases[1].version}.</p>
 
 <h3>{Releases[1].version}</h3>
 
 <ul>
 <li>Release date: {Releases[1].date}</li>
 <li>Binary download: <a href={ `https://www.apache.org/dyn/closer.cgi?path=/druid/${Releases[1].version}/apache-druid-${Releases[1].version}-bin.tar.gz`}>apache-druid-{Releases[1].version}-bin.tar.gz</a> (<a href={ `https://www.apache.org/dist/druid/${Releases[1].version}/apache-druid-${Releases[1].version}-bin.tar.gz.sha512`}>sha512</a>, <a href={ `https://www.apache.org/dist/druid/${Releases[1].version}/apache-druid-${Releases[1].version}-bin.tar.gz.asc`}>pgp</a>)</li>
-<li>Source download: <a href={ `https://www.apache.org/dyn/closer.cgi?path=/druid/${Releases[1].version}/apache-druid-${Releases[1].version}-src.tar.gz`}>apache-druid-{Releases[1].version}-bin.tar.gz</a> (<a href={ `https://www.apache.org/dist/druid/${Releases[1].version}/apache-druid-${Releases[1].version}-src.tar.gz.sha512`}>sha512</a>, <a href={ `https://www.apache.org/dist/druid/${Releases[1].version}/apache-druid-${Releases[1].version}-src.tar.gz.asc`}>pgp</a>)</li>
+<li>Source download: <a href={ `https://www.apache.org/dyn/closer.cgi?path=/druid/${Releases[1].version}/apache-druid-${Releases[1].version}-src.tar.gz`}>apache-druid-{Releases[1].version}-src.tar.gz</a> (<a href={ `https://www.apache.org/dist/druid/${Releases[1].version}/apache-druid-${Releases[1].version}-src.tar.gz.sha512`}>sha512</a>, <a href={ `https://www.apache.org/dist/druid/${Releases[1].version}/apache-druid-${Releases[1].version}-src.tar.gz.asc`}>pgp</a>)</li>
 <li>Release notes: <a href={ `https://github.com/apache/druid/releases/tag/druid-${Releases[1].version}`}>{Releases[1].version}</a></li>
 </ul>
 

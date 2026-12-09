@@ -1,5 +1,5 @@
 const Redirects = require('./redirects.js').Redirects;
-
+const copyright = `Copyright © ${new Date().getFullYear()}`;
 /*
 buildVersion is used for 2 things:
 
@@ -18,17 +18,21 @@ module.exports={
   "organizationName": "Apache®",
   "projectName": "ApacheDruid",
   "scripts": [
-    "https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.4/clipboard.min.js",
+    "/js/clipboard.min.js",
   ],
   "stylesheets": [
-    "https://use.fontawesome.com/releases/v5.7.2/css/all.css",
+    "/css/all.css",    
   ],
   "favicon": "img/favicon.png",
   "customFields": {
     "disableHeaderTitle": true,
   },
   "onBrokenLinks": "log",
-  "onBrokenMarkdownLinks": "log",
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: "log",
+    },
+  },
   "presets": [
     [
       "@docusaurus/preset-classic",
@@ -43,15 +47,13 @@ module.exports={
           "routeBasePath": "/docs/"+buildVersion,
           "sidebarPath": "./sidebars.json"
         },
+        "blog": false,
         "theme": {
          "customCss": [
           "./src/css/customTheme.css",
           "./src/css/index.css"
          ]
         },
-        "gtag": {
-          "trackingID": "UA-131010415-1"
-        }
       }
     ]
   ],
@@ -145,10 +147,16 @@ module.exports={
     "image": "img/druid_nav.png",
     "footer": {
       "links": [],
-      "copyright": "Copyright © 2023 Apache Software Foundation. Except where otherwise noted, licensed under CC BY-SA 4.0. Apache Druid, Druid, and the Druid logo are either registered trademarks or trademarks of The Apache Software Foundation in the United States and other countries.",
+      "copyright": copyright + " Apache Software Foundation. Except where otherwise noted, licensed under CC BY-SA 4.0. Apache Druid, Druid, and the Druid logo are either registered trademarks or trademarks of The Apache Software Foundation in the United States and other countries.",
       "logo": {
         "src": "img/favicon.png"
       }
     },
+  },
+  future: {
+    v4: {
+      fasterByDefault: true,
+      removeLegacyPostBuildHeadAttribute: true
+    }
   }
 }

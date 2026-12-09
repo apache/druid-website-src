@@ -5,13 +5,15 @@ https://druid.apache.org/
 This repo is used to build the Apache Druid website. It is the source of truth for website pages such as the website homepage and pages like Community.
 
 A different repo houses the source of truth for the following:
-* Markdown files for `docs` (If you're looking for the HTML pages that were previously here for pre-26.0.0 docs, they're now in `published_versions`)
+* Markdown and MDX files for `docs` 
 * the sidebar file
 * the redirects file
 
 For those, see [`apache/druid`](https://github.com/apache/druid/). 
 
 The target repo for the website when you're ready to publish is [`druid-website`](https://github.com/apache/druid-website).
+
+When publishing, build the site and then copy the contents of `build` to the `druid-website` repo. Don't delete the existing docs content in `druid-website` since it also contains the docs for previous releases. 
 
 ## Updating homepage widgets
 
@@ -23,33 +25,42 @@ If you need to update the contents of Upcoming Events, Featured Content or Lates
 
 If you only need to update the homepage widgets,  use the `--no-docs` flag (as shown in example 5) to build the site. This uses the existing docs in `latest` and only builds `latest`, which is what's used for the homepage and other non-doc pages.
 
-## Building the site for Druid 26 and later
+## Building the site for Druid
 
-By default, the repo always starts/builds latest if you run `npm start|build` or `yarn start|build`. This way, you can always view the site locally.
+> Note that different versions of Druid use different versions of Docusaurus due to upgrades
+
+By default, the repo always starts/builds latest if you run `npm start|build`. This way, you can always view the site locally.
 
 The build scripts described in [Publish the site](#publish-the-site) handles building the versioned docs for when you're ready to do a release.
 
-To start, you'll need to install Docusaurus 2.  
+### Docusaurus version
 
-### Install Docusaurus 2
+Different Druid versions run different Docusaurus versions due to upgrades. The versions are only somewhat compatible. The publishing process for Docusaurus 2 and 3 are the same. The scripts were upgraded behind the scenes, so the user-facing commands are still the same. Druid versions earlier than 26 (Docusaurus 1) use a [different process](#building-the-site-before-druid-26).
 
-You need a supported version of node, such as the latest Node 18.
+- Druid after 37: Docusaurus 3.10.1 with backwards compatibility features turned off
+- Druid 32.0.1-37: Docusaurus 3.7 with backwards compatibility features turned on
+- Druid 26-32.0.0 : Docusaurus 2 
+- Druid versions earlier than 26: Docusaurus 1
 
-Run `npm install` or `yarn install` in the root of the directory.
+### Install Docusaurus 
+
+You need a supported version of node, such as the latest Node LTS (26). If you use [mise](https://mise.jdx.dev/), run `mise install` to get the version pinned in `mise.toml`.
+
+Run `npm install` in the root of the directory.
 
 ### Publish the site
 
 These are the steps to publish either a new release or a hotfix to an existing release. Note that you'll always need to build `latest` so that the downloads page lists the correct versions, so the script automatically builds latest for you.
 
-> Note that the build scripts expect `apache/druid` and `apache/druid-website-src` to be peers at the same directory level.
+Before you start:
+* Make sure you're on the correct branch in your `apache/druid` repo.
+* Get the path of the apache/druid repo. You can skip this if you have `apache/druid` and `apache/druid-website-src` as peers at the same directory level.
 
 1. Update the version list in `static/js/version.js`. The highest release version goes in position 0. This file is used by `RecentReleasesWidget` on the home page to display the 3 most recent versions and to interpolate the download links on the download page.
 
 2. From the root of `druid-website-src`, go to `scripts/`.
 
-3. In `copy_druid_docs.py`, set `source_directory` to your OSS Druid repo. Make sure you're on the correct branch in your Druid repo before continuing. 
-
-4. In `scripts`, run `python do_all_things.py -v VERSION`. The script assumes you used `npm` to install. See example 3 if you use `yarn`.
+3. In `scripts`, run `python do_all_things.py -v VERSION`. The script assumes you used `npm` to install.
 
     **Example 1**: This command builds version 27.0.0 of the docs and latest.
     
@@ -63,14 +74,7 @@ These are the steps to publish either a new release or a hotfix to an existing r
     python do_all_things.py -v 27.0.0 --skip-install
     ```
 
-    **Example 3**: If you want to use yarn instead of npm, specify the flag `--yarn`.
-    
-    ```
-    python do_all_things.py -v 27.0.0 --yarn
-    ```
-
-    **Example 4**: If you have apache/druid in a completely different place (see note above), specify it using the `--source` flag.
-    
+    **Example 3**: If you have apache/druid in different place from druid-website-src, or use a different directory name than `druid`, specify its path using the `--source` flag.
 
     ```
     python do_all_things.py -v 27.0.0 --source /my/path/to/apache/druid
@@ -86,13 +90,11 @@ These are the steps to publish either a new release or a hotfix to an existing r
 
 > While the script builds the docs for the specified version, you'll get some false positives for broken links. (The first version that the script builds.) These are from the website pages to `/latest` doc pages, which don't exist yet. You only need to pay attention to broken links from the second build, which is for `latest`.
 
-   The versions you built (such as 26.0.0 and latest) are copied to `published_versions` where the compiled pages for the older docs live.
+   The versions you built (such as 26.0.0 and latest) are in `build` along with the homepage etc.
 
-5. Go to `published_versions` and verify the site. If you run it locally, such as with `http-server` you'll get the latest version of the site, such as `localhost:8080/docs/latest/` and the version you built, such as `localhost:8080/docs/26.0.0/`. In addition, you should be able to see pre-Docusaurus2 versions such as 25.0.0 with the old CSS.
+4. Go to `build` and verify the site. If you run it locally, such as with `http-server`, you'll get the latest version of the site, such as `localhost:8080/docs/latest/` and the version you built, such as `localhost:8080/docs/26.0.0/`. 
 
-6. Commit the built files along with the Markdown files to `druid-website-src` and make a PR.
-
-7. Use the contents of `published_versions` to make a PR to `https://github.com/apache/druid-website` (either the `asf-staging` branch or the `asf-site` branch).
+5. Use the contents of `build` to make a PR to `https://github.com/apache/druid-website` (either the `asf-staging` branch or the `asf-site` branch). Make sure you do not delete the previous Druid versions in the `docs` folder in `druid-website`.
 
 ### The scripts
 
@@ -102,22 +104,27 @@ The `do_all_things.py` script is a wrapper for the following scripts:
 
 - Uses `build_docs.py` to build the version you want and latest. You always need to build latest to update the downloads page and the widgets on the home page. It also handles writing the redirects to create the versioned redirects for (`/docs/VERSION/`). 
 
-Once `do_all_things.py` builds the version you want and latest, it copies the build output to `published_versions`. You can use this directory to republish the whole site.
+Once `do_all_things.py` builds the version you want and latest, it copies the build output to `build`. In `build`, you should see directories for `latest`, `SOME_VERSION` (such as `37.0.0), and assorted Docusaurus files.
 
-`published_versions` houses the following:
 
-- The old CSS needed to properly render Docusaurus 1 pages
-- The website pages, like Community
-- All the built HTML pages for the docs, including pre-Docusaurus 2 HTML pages
+You can use this directory to republish the whole site.
+
+## Building the site for Druid 26 to 37
+
+These releases were built using Docusaurus 3.7 with all the backwards compatibility flags enabled.
 
 ## Building the site before Druid 26
 
-The HTML files for pre-Docusaurus 2 versions (versions before 26) are in .published_versions/docs. If you need to publish updated versions of those files for any reason, you need to build the docs with Docusaurus 1 in the `apache/druid` repo:
+The HTML files for pre-Docusaurus 2 versions (versions before 26) are in `./docs`. If you need to publish updated versions of those files for any reason, you need to build the docs with Docusaurus 1 in the `apache/druid` repo first:
 
-1. Checkout the branch you want to build, such as `25.0.0`.
-2. In `apache/druid/website`, run `npm run build` or `yarn build`.
-3. Copy the HTML files for the docs from the build output to `published_versions/docs/VERSION`.
-4. Publish the site as you normally would for a new release.
+1. Checkout the branch you want to build, such as `25.0.0` in `apache/druid`.
+2. In `apache/druid/website`, install the old version of Docusaurus and run `npm run build`.
+3. Copy the HTML files for the docs from the build output to `/docs/VERSION` in this repo.
+4. Copy those files to `/docs/VERSION` in `druid-website`.
+
+## Example data files
+
+If you want to add a new example data file, add it to the `data` directory in the root of the repo. As part of the build process, it gets copied into the build output that's used to publish the site.
 
 ## Contributing
 

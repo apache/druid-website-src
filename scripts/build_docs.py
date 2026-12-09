@@ -1,12 +1,11 @@
 #!/usr/bin/python
 
-
 """
 build-docs.py
 
-Version:        6 June 2023
+Version:        18 June 2025
 
-Purpose:        Build the OSS Druid Docusaurus 2 docs for all
+Purpose:        Build the OSS Druid Docusaurus 3 docs for all
                 versions supplied in the [-v, --versions] flag.
                 Versions aside from "latest" only retain content
                 from the docs folder. The "latest" version keeps
@@ -16,7 +15,6 @@ Purpose:        Build the OSS Druid Docusaurus 2 docs for all
 Help:           python build-docs.py --help
 
 Example call:   python build-docs.py -v latest 26.0.0
-
 """
 
 import fileinput
@@ -26,7 +24,11 @@ import shutil
 import subprocess
 import sys
 
-def build_docs(versions, use_yarn):
+def build_docs(versions):
+
+    # define the folders that Docusaurus builds into and a temporary one
+    build_dir = "build"
+    temp_dir = "build__temp"
 
     for v in versions:
         print(f"Building the docs for version '{v}'...")
@@ -40,36 +42,31 @@ def build_docs(versions, use_yarn):
         replacement = f'var buildVersion = "{v}";'
         for line in fileinput.input("docusaurus.config.js", inplace=1):
             print(re.sub(r"^var buildVersion.*", replacement, line), end='')
-        shutil.rmtree(f"published_versions/docs/{v}", ignore_errors=True) 
-        # build the docs
-        if not use_yarn:
-            subprocess.run(["npm", "run", "build"])
-        else:
-            subprocess.run(["yarn", "build"])
 
-        # move output to temporary directory since docusaurus 2
+        # build the docs
+        subprocess.run(["npm", "run", "build"])
+
+        # move output to temporary directory since docusaurus 3
         # overwrites build directory with each build.
         # the "latest" version is built last to maintain
         # all the non-docs content for latest
-        source_dir = "build"
-        destination_dir = "build__temp"
-        if not os.path.isdir(source_dir):
+        if not os.path.isdir(build_dir):
             sys.exit("ERROR: The docs were not built. Check Docusaurus logs.")
-        shutil.copytree(source_dir, destination_dir, dirs_exist_ok=True)
+        shutil.copytree(build_dir, temp_dir, dirs_exist_ok=True)
 
         # restore the redirect file back to URLs with "latest"
-        #subprocess.run(["git", "restore", "redirects.js"])
         if v != "latest":
             for line in fileinput.input("redirects.js", inplace=1):
                 print(line.replace(f"/{v}/", "/latest/"), end='')
 
-    # after all version builds, rename the temp directory back to "build"
-    shutil.rmtree(source_dir)
-    shutil.move(destination_dir, source_dir)
+    # after building ALL versions, rename the temp directory back to "build"
+    shutil.rmtree(build_dir)
+    shutil.move(temp_dir, build_dir)
 
-def main(versions, skip_install, use_yarn):
 
-    # from druid-website-src/static/build-scripts,
+def main(versions, skip_install):
+
+    # from druid-website-src/scripts,
     # move to druid-website-src to run the npm commands
     os.chdir("../")
 
@@ -78,17 +75,16 @@ def main(versions, skip_install, use_yarn):
 
     # install docusaurus 2
     if not skip_install:
-        print("Installing Docusaurus 2...")
+        print("Installing Docusaurus...")
 
-        if not use_yarn:
-            subprocess.run(["npm", "install"])
-        else:
-            subprocess.run(["yarn", "install"])
+        subprocess.run(["npm", "install"])
 
     # remove the old build directory
     shutil.rmtree('build', ignore_errors=True)
+
     # do the actual builds
-    build_docs(versions, use_yarn)
+    build_docs(versions)
+
 
 if __name__ == "__main__":
     import argparse
@@ -99,14 +95,9 @@ if __name__ == "__main__":
                         "For example: -v latest 26.0.0")
 
     parser.add_argument("--skip-install",
-                        help="Skip the Docusaurus 2 installation",
-                        action='store_true')
-
-    parser.add_argument("--yarn", default=False,
-                        help="Use yarn to install and build instead of npm",
+                        help="Skip the Docusaurus 3 installation",
                         action='store_true')
 
     args = parser.parse_args()
 
-    main(args.versions, args.skip_install, args.yarn)
-
+    main(args.versions, args.skip_install)

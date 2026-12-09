@@ -1,7 +1,7 @@
 ---
 id: security-overview
 title: "Security overview"
-description: Overiew of Apache Druid security. Includes best practices, configuration instructions, a description of the security model and documentation on how to report security issues.
+description: Overview of Apache® Druid security. Includes best practices, configuration instructions, a description of the security model and documentation on how to report security issues.
 ---
 
 <!--
@@ -24,7 +24,7 @@ description: Overiew of Apache Druid security. Includes best practices, configur
   -->
 
 
-This document provides an overview of Apache Druid security features, configuration instructions, and some best practices to secure Druid.
+This document provides an overview of Apache&circledR; Druid security features, configuration instructions, and some best practices to secure Druid.
 
 By default, security features in Druid are disabled, which simplifies the initial deployment experience. However, security features must be configured in a production deployment. These features include TLS, authentication, and authorization.
 
@@ -32,7 +32,7 @@ By default, security features in Druid are disabled, which simplifies the initia
 
 The following recommendations apply to the Druid cluster setup:
 * Run Druid as an unprivileged Unix user. Do not run Druid as the root user.
-:::caution
+:::warning
 Druid administrators have the same OS permissions as the Unix user account running Druid. See [Authentication and authorization model](security-user-auth.md#authentication-and-authorization-model). If the Druid process is running under the OS root user account, then Druid administrators can read or write all files that the root account has access to, including sensitive files such as `/etc/passwd`.
 :::
 * Enable authentication to the Druid cluster for production environments and other environments that can be accessed by untrusted networks.
@@ -47,12 +47,12 @@ The following recommendations apply to the network where Druid runs:
   - Restrict access from untrusted networks
   - Create an allow list of specific APIs that your users need to access
   - Implement account lockout and throttling features.
-* When possible, use firewall and other network layer filtering to only expose Druid services and ports specifically required for your use case. For example, only expose Broker ports to downstream applications that execute queries. You can limit access to a specific IP address or IP range to further tighten and enhance security.
+* When possible, use firewall and other network layer filtering to only expose Druid services and ports specifically required for your use case. For example, only expose Broker ports to downstream applications that execute queries. You can limit access to a specific IP address or IP range to further tighten and enhance security. This is especially important for the Avatica JDBC endpoint (`/druid/v2/sql/avatica/`), which authenticates within the JDBC protocol itself, so network-level restriction is the primary control for that endpoint. 
 
 The following recommendation applies to Druid's authorization and authentication model:
 * Only grant `WRITE` permissions to any `DATASOURCE` to trusted users. Druid's trust model assumes those users have the same privileges as the operating system user that runs the web console process. Additionally, users with `WRITE` permissions can make changes to datasources and they have access to both task and supervisor update (POST) APIs which may affect ingestion.
-* Only grant `STATE READ`, `STATE WRITE`, `CONFIG WRITE`, and `DATASOURCE WRITE` permissions to highly-trusted users. These permissions allow users to access resources on behalf of the Druid server process regardless of the datasource.
-* If your Druid client application allows less-trusted users to control the input source or firehose of an ingestion task, validate the URLs from the users. It is possible to point unchecked URLs to other locations and resources within your network or local file system.
+* Only grant `STATE READ`, `STATE WRITE`, `CONFIG READ`, `CONFIG WRITE`, and `DATASOURCE WRITE` permissions to highly-trusted users. These permissions allow users to access resources on behalf of the Druid server process regardless of the datasource.
+* If your Druid client application allows less-trusted users to control the input source of an ingestion task, validate the URLs from the users. It is possible to point unchecked URLs to other locations and resources within your network or local file system.
 
 ## Enable TLS
 
@@ -83,7 +83,7 @@ keytool -import -file public.cert -alias druid -keystore truststore.jks
 Druid uses Jetty as its embedded web server. See [Configuring SSL/TLS KeyStores
 ](https://www.eclipse.org/jetty/documentation/jetty-11/operations-guide/index.html#og-keystore) from the Jetty documentation.
 
-:::caution
+:::warning
 Do not use self-signed certificates for production environments. Instead, rely on your current public key infrastructure to generate and distribute trusted keys.
 :::
 
@@ -183,8 +183,6 @@ the extension used in the examples above.
 * [Kerberos](../development/extensions-core/druid-kerberos.md) for Kerberos authentication.
 * [User authentication and authorization](security-user-auth.md) for details about permissions.
 * [SQL permissions](security-user-auth.md#sql-permissions) for permissions on SQL system tables.
-* [The `druidapi` Python library](../tutorials/tutorial-jupyter-index.md),
-  provided as part of the Druid tutorials, to set up users and roles for learning how security works.
 
 ## Enable authorizers
 

@@ -21,7 +21,7 @@ export default () => {
         <main className="druid-masthead">
             <div className="text-center">
               <h1>Apache<sup>®</sup> Druid</h1>
-                <p className="lead">Druid is a high performance, real-time analytics database that delivers sub-second queries on streaming and batch data at scale and under load.</p>
+                <p className="lead">A high performance, real-time analytics database that delivers sub-second queries on streaming and batch data at scale and under load.</p>
                 <p>
                   <a className="button" href="/downloads.html"><span className="fa fa-download" /> Download</a>
                   <a className="button" href="/community/join-slack/?v=2"><span className="fab fa-slack" /> Join Slack</a>
@@ -90,6 +90,13 @@ export default () => {
                   </p>
                 </div>
                 <div className="feature">
+                  <span className="fa fa-shield fa" />
+                  <h5> Security</h5>
+                  <p>
+                    Learn about <a href="/docs/latest/operations/security-overview.html">security features, configuration instructions, and best practices</a> to secure Druid.
+                  </p>
+                </div>
+                <div className="feature">
                   <span className="fa fa-question-circle fa" />
                   <h5> Get Help</h5>
                   <p>
@@ -100,7 +107,7 @@ export default () => {
                   <span className="fa fa-podcast fa" />
                   <h5> Podcast</h5>
                   <p>
-                    Hear from the Druid community on <a href="https://podcasts.apple.com/us/podcast/tales-at-scale/id1655951714">Apple</a>, <a href="https://open.spotify.com/show/6KAKYLJvCVegsFfKvbfDnt">Spotify</a>, and <a href="https://podcasts.google.com/feed/aHR0cHM6Ly9mZWVkcy5saWJzeW4uY29tLzQ0ODE3OS9yc3M">Google</a>.
+                    Hear from the Druid community on <a href="https://podcasts.apple.com/us/podcast/tales-at-scale/id1655951714">Apple</a>, <a href="https://open.spotify.com/show/6KAKYLJvCVegsFfKvbfDnt">Spotify</a>, and <a href="https://music.youtube.com/playlist?list=PLDZysOZKycN4ndlSxImrdFugdQ2NYbYMv">YouTube Music</a>.
                   </p>
                 </div>
               </div>
@@ -116,7 +123,7 @@ export default () => {
                 <FeaturedContentContainer jsonData={Content} />
               </div>
               <div className="widget-container">
-                <h3>Recent releases</h3>
+                <h3>Recent Releases</h3>
                 <RecentReleasesContainer jsonData={Releases} />
               </div>
             </div>

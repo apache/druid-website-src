@@ -1,7 +1,7 @@
 ---
 id: index
-title: "Quickstart (local)"
-sidebar_label: Quickstart (local)
+title: "Local quickstart"
+sidebar_label: Local quickstart
 ---
 
 <!--
@@ -23,7 +23,7 @@ sidebar_label: Quickstart (local)
   ~ under the License.
   -->
 
-This quickstart helps you install Apache Druid and introduces you to Druid ingestion and query features. For this tutorial, you need a machine with at least 6 GiB of RAM.
+This quickstart helps you install Apache&circledR; Druid and introduces you to Druid ingestion and query features. For this tutorial, you need a machine with at least 6 GiB of RAM.
 
 In this quickstart, you'll:
 - install Druid
@@ -40,12 +40,12 @@ You can follow these steps on a relatively modest machine, such as a workstation
 The software requirements for the installation machine are:
 
 * Linux, Mac OS X, or other Unix-like OS. (Windows is not supported)
-* [Java 8u92+, 11, or 17](../operations/java.md)
-* Python 3 (preferred) or Python 2
+* [Java 25](../operations/java.md)
+* Python 3 
 * Perl 5
 
 Java must be available. Either it is on your path, or set one of the `JAVA_HOME` or `DRUID_JAVA_HOME` environment variables.
-You can run `apache-druid-27.0.0/bin/verify-java` to verify Java requirements for your environment.
+You can run `apache-druid-39.0.0/bin/verify-java` to verify Java requirements for your environment.
 
 Before installing a production Druid instance, be sure to review the [security
 overview](../operations/security-overview.md). In general, avoid running Druid as root user. Consider creating a
@@ -53,13 +53,13 @@ dedicated user account for running Druid.
 
 ## Install Druid
 
-Download the [27.0.0 release](https://www.apache.org/dyn/closer.cgi?path=/druid/27.0.0/apache-druid-27.0.0-bin.tar.gz) from Apache Druid. 
+Download the [39.0.0 release](https://druid.apache.org/downloads/) from Apache Druid. 
 
 In your terminal, extract the file and change directories to the distribution directory:
 
 ```bash
-tar -xzf apache-druid-27.0.0-bin.tar.gz
-cd apache-druid-27.0.0
+tar -xzf apache-druid-39.0.0-bin.tar.gz
+cd apache-druid-39.0.0
 ```
 
 The distribution directory contains `LICENSE` and `NOTICE` files and subdirectories for executable files, configuration files, sample data and more.
@@ -67,11 +67,11 @@ The distribution directory contains `LICENSE` and `NOTICE` files and subdirector
 ## Start up Druid services
 
 Start up Druid services using the automatic single-machine configuration.
-This configuration includes default settings that are appropriate for this tutorial, such as loading the `druid-multi-stage-query` extension by default so that you can use the MSQ task engine.
+This configuration includes default settings that are appropriate for this tutorial.
 
 You can view the default settings in the configuration files located in `conf/druid/auto`.
 
-From the apache-druid-27.0.0 package root, run the following command:
+From the `apache-druid-39.0.0` package root, run the following command:
 
 ```bash
 ./bin/start-druid
@@ -85,20 +85,20 @@ $ ./bin/start-druid
 [Tue Nov 29 16:31:06 2022] Starting Apache Druid.
 [Tue Nov 29 16:31:06 2022] Open http://localhost:8888/ in your browser to access the web console.
 [Tue Nov 29 16:31:06 2022] Or, if you have enabled TLS, use https on port 9088.
-[Tue Nov 29 16:31:06 2022] Starting services with log directory [/apache-druid-27.0.0/log].
+[Tue Nov 29 16:31:06 2022] Starting services with log directory [/apache-druid-39.0.0/log].
 [Tue Nov 29 16:31:06 2022] Running command[zk]: bin/run-zk conf
-[Tue Nov 29 16:31:06 2022] Running command[broker]: bin/run-druid broker /apache-druid-27.0.0/conf/druid/single-server/quickstart '-Xms1187m -Xmx1187m -XX:MaxDirectMemorySize=791m'
-[Tue Nov 29 16:31:06 2022] Running command[router]: bin/run-druid router /apache-druid-27.0.0/conf/druid/single-server/quickstart '-Xms128m -Xmx128m'
-[Tue Nov 29 16:31:06 2022] Running command[coordinator-overlord]: bin/run-druid coordinator-overlord /apache-druid-27.0.0/conf/druid/single-server/quickstart '-Xms1290m -Xmx1290m'
-[Tue Nov 29 16:31:06 2022] Running command[historical]: bin/run-druid historical /apache-druid-27.0.0/conf/druid/single-server/quickstart '-Xms1376m -Xmx1376m -XX:MaxDirectMemorySize=2064m'
-[Tue Nov 29 16:31:06 2022] Running command[middleManager]: bin/run-druid middleManager /apache-druid-27.0.0/conf/druid/single-server/quickstart '-Xms64m -Xmx64m' '-Ddruid.worker.capacity=2 -Ddruid.indexer.runner.javaOptsArray=["-server","-Duser.timezone=UTC","-Dfile.encoding=UTF-8","-XX:+ExitOnOutOfMemoryError","-Djava.util.logging.manager=org.apache.logging.log4j.jul.LogManager","-Xms256m","-Xmx256m","-XX:MaxDirectMemorySize=256m"]'
+[Tue Nov 29 16:31:06 2022] Running command[broker]: bin/run-druid broker /apache-druid-39.0.0/conf/druid/single-server/quickstart '-Xms1187m -Xmx1187m -XX:MaxDirectMemorySize=791m'
+[Tue Nov 29 16:31:06 2022] Running command[router]: bin/run-druid router /apache-druid-39.0.0/conf/druid/single-server/quickstart '-Xms128m -Xmx128m'
+[Tue Nov 29 16:31:06 2022] Running command[coordinator-overlord]: bin/run-druid coordinator-overlord /apache-druid-39.0.0/conf/druid/single-server/quickstart '-Xms1290m -Xmx1290m'
+[Tue Nov 29 16:31:06 2022] Running command[historical]: bin/run-druid historical /apache-druid-39.0.0/conf/druid/single-server/quickstart '-Xms1376m -Xmx1376m -XX:MaxDirectMemorySize=2064m'
+[Tue Nov 29 16:31:06 2022] Running command[middleManager]: bin/run-druid middleManager /apache-druid-39.0.0/conf/druid/single-server/quickstart '-Xms64m -Xmx64m' '-Ddruid.worker.capacity=2 -Ddruid.indexer.runner.javaOptsArray=["-server","-Duser.timezone=UTC","-Dfile.encoding=UTF-8","-XX:+ExitOnOutOfMemoryError","-Djava.util.logging.manager=org.apache.logging.log4j.jul.LogManager","-Xms256m","-Xmx256m","-XX:MaxDirectMemorySize=256m"]'
 ```
 
 Druid may use up to 80% of the total available system memory.
 To explicitly set the total memory available to Druid, pass a value for the memory parameter. For example, `./bin/start-druid -m 16g`. 
 
-Druid stores all persistent state data, such as the cluster metadata store and data segments, in `apache-druid-27.0.0/var`.
-Each service writes to a log file under `apache-druid-27.0.0/log`.
+Druid stores all persistent state data, such as the cluster metadata store and data segments, in `apache-druid-39.0.0/var`.
+Each service writes to a log file under `apache-druid-39.0.0/log`.
 
 At any time, you can revert Druid to its original, post-installation state by deleting the entire `var` directory. You may want to do this, for example, between Druid tutorials or after experimentation, to start with a fresh instance. 
 
@@ -112,7 +112,7 @@ After starting the Druid services, open the [web console](../operations/web-cons
 
 It may take a few seconds for all Druid services to finish starting, including the [Druid router](../design/router.md), which serves the console. If you attempt to open the web console before startup is complete, you may see errors in the browser. Wait a few moments and try again.
 
-In this quickstart, you use the the web console to perform ingestion. The MSQ task engine specifically uses the **Query** view to edit and run SQL queries.
+In this quickstart, you use the web console to perform ingestion. The MSQ task engine specifically uses the **Query** view to edit and run SQL queries.
 For a complete walkthrough of the **Query** view as it relates to the multi-stage query architecture and the MSQ task engine, see [UI walkthrough](../operations/web-console.md).
 
 ## Load data
@@ -145,7 +145,8 @@ Follow these steps to load the sample Wikipedia dataset:
 5. Click **Done**. You're returned to the **Query** view that displays the newly generated query.
    The query inserts the sample data into the table named `wikiticker-2015-09-12-sampled`.
 
-   <details><summary>Show the query</summary>
+   <details>
+   <summary>Show the query</summary>
 
    ```sql
    REPLACE INTO "wikiticker-2015-09-12-sampled" OVERWRITE ALL

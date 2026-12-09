@@ -2,17 +2,10 @@
 title: Powered by Apache Druid
 ---
 
-<div class="simple-header">
-  <div class="container">
-    <h1>Powered by Apache Druid</h1>
-  </div>
-</div>
-
 
 :::tip
 
-<a href="https://github.com/apache/druid-website-src/blob/master/src/pages/druid-powered.md">
-<span class="fa fa-plus"></span> Add your company</a>
+<a href="https://github.com/apache/druid-website-src/blob/master/src/pages/druid-powered.md"><span class="fa fa-plus"></span> Add your company</a>
 
 :::
 
@@ -24,11 +17,21 @@ There are numerous companies of various sizes in production with Druid. Some of 
 
 * [How Adikteev helps customers succeed using self-service analytics](https://imply.io/post/how-adikteev-helps-customers-succeed-using-self-service-analytics) (Margot Miller), *Imply Blog*, 20 Aug 2020.
 
+## Adjoe
+
+[Adjoe](https://adjoe.io/) is developing new ways for apps to monetize and scale by improving the user experience of ads, both rewarded and programmatic. As an adtech company, we process an immense volume of data, requiring technology that can keep pace with our high‑throughput environment. adjoe uses Druid to power innovative dashboards and interfaces that deliver vital, data‑driven insights to stakeholders and account managers.
+
+With Druid’s sub‑second query latency, we can rapidly slice and dice engagement metrics, optimize ad placements, and pinpoint high‑performing campaigns. In the fast‑paced world of advertising, Druid is essential for delivering the speed and precision needed for confident, well‑informed decision‑making.
+
 ## AdsWizz
 
 [AdsWizz](https://www.adswizz.com/) is the leading global digital audio advertising solution provider, enabling the effective monetization and personalization of digital audio through a complete suite of advertising and analytics solutions. 
 
 We use Druid as the core analytics engine, which powers a multitude of real-time dashboards and widgets, used both by customers and internal staff. Sub-second query response times, the removal of obsolete data cubes, ad-hoc analytics and the seamless integration of historical and real-time data are the main reasons we have chosen Druid. Advertisers, agencies and publishers can get insights on hundreds of metrics and dimensions specific to the advertising industry, having the possibility to slice and dice the data according to their needs.
+
+## Affenhand
+
+[Affenhand](https://www.affenhand.de) is a German online shop for gym and home training equipment with storefronts in German, English and French. We stream our web server access logs through Apache Kafka into Druid, rolled up per minute by path group, cache status and bot class. Druid lets us measure bot traffic, cache hit rates and response times over months and check the effect of every new traffic rule, without storing IP addresses. A detailed write-up (in German) is available at [pw.is](https://pw.is/apache-druid-onlineshop/).
 
 ## Airbnb
 
@@ -62,7 +65,7 @@ It's a pleasure to work with Druid, extraordinarily efficient and exceptionally 
 
 ## Alphaa AI
 
-We leverage Apache Druid in conjunction with the Alphaa AI Super AI NLP Engine to implement Natural Language Query on billions of rows of data for Alphaa Cloud customers.
+[Alphaa AI](https://alphaa.ai) have leveraged Apache Druid in conjunction with the Alphaa AI Super AI NLP Engine to implement Natural Language Query on billions of rows of data for Alphaa Cloud customers.
 
 ## Amobee
 
@@ -207,11 +210,7 @@ Our biggest Druid deployment is responsible for real-time monitoring and data pr
 
 ## Deep.BI
 
-At [Deep.BI](https://www.deep.bi) we track user habits, engagement, product and content performance — processing up to terabytes or billions of events of data daily. Our goal is to provide real-time insights based on custom metrics from a variety of self-created dimensions. To accomplish this, our system collects every user interaction. We use Apache Flink for event enrichment, custom transformations, aggregations and serving machine learning models. The processed data is then indexed by Apache Druid for real-time analytics and our custom UI built on top of Druid and Apache Cassandra for delivery of the scores.
-
-Our talk from FlinkForward conference in Berlin 2019:
-
-* [Real-time Stream Analytics and User Scoring Using Apache Druid, Flink & Cassandra at Deep.BI](https://medium.com/deep-bi/real-time-stream-analytics-and-user-scoring-using-apache-druid-flink-cassandra-at-deep-bi-38e5dc40958d) (Hisham Itani), *Medium*, 24 Mar 2020.
+[Deep.BI](https://deep.bi/apache-druid/services) runs and supports Apache Druid 24/7 in production for enterprises. We specialize in large-scale deployments: clusters holding hundreds of terabytes and single datasources with over a trillion rows. We build patched Druid releases with CVE fixes for the versions our customers run, maintain a [Kubernetes operator for Druid](https://github.com/deep-bi/druid-operator), develop [open-source Druid extensions](https://github.com/deep-bi/deep-druid-extensions) and contribute fixes back to Apache Druid.
 
 ## Deema.agency
 
@@ -263,21 +262,11 @@ One of our key goals at [FacilityConneX](https://www.facilityconnex.com/) is to 
 
 Druid powers our applications related metrics and helps us slice and dice analytics on both historical and realtime-time metrics. It significantly reduces latency of analytic queries and help people to get insights more interactively. Through druid data we can now do anomaly detection as well.
 
-## Finin
-
-[Finin](https://finin.in/) is India’s first ever consumer-facing neobank. They're using Apache Druid as a backend for analytics, helping the company with clickstream analytics, user activity and behaviour as well as application performance management. 
-
 ## Flipkart
 
 At Flipkart, business and analytics teams need constant visibility into how the users are interacting with the platform across all channels – website, mobile apps and m-site. They are using Druid to power their real-time clickstream analytics reports that enable their business teams to make critical decisions based on current traffic patterns and plan automated as well as manual interventions for traffic shaping.
 
 * [Clickstream Analytics with Apache Druid](https://www.youtube.com/watch?v=vCk1zRxbAnM)
-
-## Flurry Analytics
-
-[Flurry](https://www.flurry.com) is a mobile app analytics platform that empowers product, development and growth experts to build better apps that users love. Mobile data hits the Flurry backend at a huge rate, updates statistics across hundreds of dimensions, and becomes queryable immediately. Flurry harnesses Druid to ingest data and serve queries at this massive rate.
-
-* [Druid @ Flurry](https://youtu.be/6c_hc3Qca5s) (Eric Tschetter), *Sift Science [YouTube]*, 16 Dec 2016.
 
 ## FullContact
 
@@ -375,6 +364,18 @@ Italiaonline is the first Italian internet company, with the two most visited we
 
 *&ast; Source: Audiweb View, powered by Nielsen, TDA 2H 2015; &ast;&ast; Internal data, December 2015*
 
+## iunera
+iunera has been involved in the "Fahrbar20" project, which focuses on AI-based occupancy optimization in public transport, receiving public funding from the German Federal Ministry for Digital and Transport.
+
+Fahrbar20 uses Druid to power real-time analytics applications that require fast queries on large datasets. This is particularly useful for the project's aim to optimize vehicle occupancy in public transport (ÖPNV) by analyzing streaming and batch data at scale and under load.
+
+iunera has published all relevant source code and documentation of the fahrbar20 project and the underlying kubernetes cluster configs open source on GitHub:
+* [fahrbar20 source code](https://github.com/orgs/iunera/repositories?q=fahrbar2)
+* [Druid Kubernetes cluster config](https://github.com/iunera/druid-cluster-config)
+* [How NFTs and AI can solve Public Transport challenges ](https://www.iunera.com/kraken/big-data-examples/how-nfts-and-ai-can-solve-public-transport-challenges) 
+
+Furthermore, iunera has published a  Druid extension for python code execution during druid ingestion jobs on https://github.com/iunera/iu-code-ingestion-druid-extension.  
+
 ## Jolata
 
 Jolata leverages Druid as the analytics data store for the realtime network perfomance managment platform. Injesting over 35 billion events per day, Jolata calculates a billion metrics every minute to visualize precise network metrics in real-time, and enable operators to quickly drill down and perform root cause analysis.
@@ -408,7 +409,7 @@ LifeBuzz is a popular web property that serves tens of millions of pageviews per
 
 ## LiquidM
 
-LiquidM uses Druid for real-time drill-down reporting. LiquidM is also contributing back to the community by creating and maintaining a ruby client library for interacting with Druid located at <http://github.com/liquidm/ruby-druid>.
+LiquidM uses Druid for real-time drill-down reporting. LiquidM is also contributing back to the community by creating and maintaining a ruby client library for interacting with Druid located at http://github.com/liquidm/ruby-druid.
 
 ## Lohika
 
@@ -486,7 +487,7 @@ At [mParticle](https://www.mparticle.com/) we have deployed Druid across our ent
 
 ## MZ
 
-* Priyadarshi, Pushkar; Yurinok, Igor, Nepune, Bikrant. "Druid @ MZ." *YouTube*, uploaded by Imply, 5 Mar 2018, <https://youtu.be/zCk2BV9mQ0Y>
+* Priyadarshi, Pushkar; Yurinok, Igor, Nepune, Bikrant. "Druid @ MZ." *YouTube*, uploaded by Imply, 5 Mar 2018, https://youtu.be/zCk2BV9mQ0Y
 
 ## N3twork
 
@@ -505,7 +506,7 @@ two terabytes per hour, with the ability to query data as its being ingested.
 They use Druid to pinpoint anomalies within their infrastructure, endpoint
 activity and content flow.
 
-* Merlino, Gian; Herman, Matt; Pasari, Vivek; Jain, Samarth. "Druid @ Netflix". *YouTube*, uploaded by Netflix Data, 14 Nov 2018. <https://youtu.be/Qvhqe4yUKpw>
+* Merlino, Gian; Herman, Matt; Pasari, Vivek; Jain, Samarth. "Druid @ Netflix". *YouTube*, uploaded by Netflix Data, 14 Nov 2018. https://youtu.be/Qvhqe4yUKpw
 * [Netflix & Amazon Case Study](https://aws.amazon.com/solutions/case-studies/netflix-kinesis-streams/)
 * [Announcing Suro: Backbone of Netflix's Data Pipeline](http://techblog.netflix.com/2013/12/announcing-suro-backbone-of-netflixs.html)
 * [How Netflix uses Druid for Real-time Insights to Ensure a High-Quality Experience](https://netflixtechblog.com/how-netflix-uses-druid-for-real-time-insights-to-ensure-a-high-quality-experience-19e1e8568d06)
@@ -524,7 +525,7 @@ Nielsen Marketing Cloud uses Druid as it's core real-time analytics tool to help
 
 * [How Nielsen Marketing Cloud Uses Druid for Audience and Marketing Performance Analysis](https://imply.io/post/nielsen-marketing-audience-analysis)
 * [Counting Unique Users in Real-Time: Here’s a Challenge for You!"](https://youtu.be/MLUhzuQ0DHY) (Yakir Buskilla, Itai Yaffe) *YouTube*, uploaded by DataWorks Summit, 1 Apr 2019.
-* Buskilla, Yakir; Yaffe, Itai. "Counting Unique Users in Real-Time: Here’s a Challenge for You!" *SlideShare*, uploaded by DataWorks Summit, 1 Apr 2019. <https://www.slideshare.net/Hadoop_Summit/counting-unique-users-in-realtime-heres-a-challenge-for-you-139142580>
+* Buskilla, Yakir; Yaffe, Itai. "Counting Unique Users in Real-Time: Here’s a Challenge for You!" *SlideShare*, uploaded by DataWorks Summit, 1 Apr 2019. https://www.slideshare.net/Hadoop_Summit/counting-unique-users-in-realtime-heres-a-challenge-for-you-139142580
 * [Data Retention and Deletion in Apache Druid](https://medium.com/nmc-techblog/data-retention-and-deletion-in-apache-druid-74ffd12398a8)
 
 ## Nodex
@@ -543,13 +544,9 @@ At Noon – The Social Learning Platform, on a daily basis we process close to 1
 
 [OCEAN-IT](http://www.ocean-it.co.kr/index/index.do) is a company established in S.Korea 2008, and is playing a role in system & database construction, operation in the public IT sector. We have received a service request from Korea Electric Power Corporation (KEPCO), and have been performing system and data purification work. In particular, OCEAN-IT are carrying out the business at the request of KEPCO, collecting real-time sensor databases such as Boiler, Turbine, and Generator as raw data from four power plants in Korea, and refining them for real-time inquiry and analysis. The raw data collected is 40,000 cases per second, which can be estimated to be 1.15 billion cases per day, and these data are implemented to be searchable within 0.1 second of response speed.
 
-## Ona
-
-Ona <https://ona.io> is a software engineering and design firm based in Nairobi, Kenya and Washington, DC. Our mission is to improve the effectiveness of humanitarian and development aid by empowering organizations worldwide with collective and actionable intelligence. We use Druid to power dashboards and disseminate global health and service delivery data pulled from diverse sources.
-
 ## OneAPM
 
-OneAPM <http://oneapm.com> is an IT service compmay focusing on Application Performance Management (APM). In OneAPM, Druid is used to power clients' interactive queries on performance data collected from their applications in realtime.
+[OneAPM](http://oneapm.com) is an IT service compmay focusing on Application Performance Management (APM). In OneAPM, Druid is used to power clients' interactive queries on performance data collected from their applications in realtime.
 
 ## Oppo
 
@@ -707,9 +704,10 @@ Scalac migrated to Apache Druid and Apache Kafka (from Apache Cassandra and Apac
 
 ## Shopee
 
-At [Shopee](http://shopee.com/) Data Engineer Group, we use Druid for real-time analytics of users'(including seller and buyer) interaction with its popular e-commerce site.
+At [Shopee](http://shopee.com/), we provides a sub-second OLAP engine service that supports a vast array of business needs, including user behavior analysis, product recommendation, sales data analysis, brand analysis, network performance analysis, core metrics analysis, advertising revenue analysis, application trajectory analysis, cross-border e-commerce analysis, content recommendation, and more. At the mean time, by upgrading to a cloud-native architecture, evolving the Druid core, and refining the surrounding ecosystem, we continuously enhance the service's stability, performance, security, and usability, while also reducing labor and machine costs.
 
-* [Apache Druid in Shopee](https://mp.weixin.qq.com/s/WFiPDPvxMUi_QVfBDqgVcQ)(in Chinese). Published on 2022-01-13 by [yuanlihan](https://github.com/yuanlihan), a contributor of Apache Druid.
+* [Apache Druid in Shopee](https://mp.weixin.qq.com/s/WFiPDPvxMUi_QVfBDqgVcQ) (in Chinese). Published on 2022-01-13 by [yuanlihan](https://github.com/yuanlihan), a contributor of Apache Druid.
+* [Apache Druid cloud native architecture evolution](https://yuzhouwan.com/posts/220820/) (in Chinese). Published on 2022-08-18 by [Benedict Jin](https://github.com/asdf2014), a Committer and PMC Member of Apache Druid.
 
 ## Shopify
 
@@ -775,6 +773,12 @@ Smyte provides an API and UI for detecting and blocking bad actors on the intern
 Societe Generale, one of Europe's leading financial services groups and a major player in the economy for over 150 years, supports 29 million clients every day with 138,000 staff in 62 countries.
 
 Within the Societe Generale IT department, Apache Druid is used as Time Series Database in order to store performance metrics generated in real-time by thousands of servers, databases, middlewares. These data are stored in multiple Druid clusters in multiple regions (+840 vCPUs, +7000GB of RAM, +300 billions of events) and are used for many purposes, such as dashboarding and predictive maintenance use cases.
+
+## Spideo
+
+Spideo provides personalization and recommendations with their Spideo recommendation system for movies, TV, and video streaming platforms. User interactions on the Spideo platform (click, play, bookmark, etc.) are stored in the read optimized user events table hosted on Apache Druid. Filtered user personas are ingested into the dedicated table in Apache Druid.
+
+* [Introducing connect personalization at scale](https://spideo.com/business/introducing-connect-personalization-at-scale/)
 
 ## Splunk
 

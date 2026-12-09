@@ -24,7 +24,7 @@ sidebar_label: Clustered deployment
   -->
 
 
-Apache Druid is designed to be deployed as a scalable, fault-tolerant cluster.
+Apache&circledR; Druid is designed to be deployed as a scalable, fault-tolerant cluster.
 
 In this document, we'll set up a simple cluster and discuss how it can be further configured to meet
 your needs.
@@ -32,7 +32,7 @@ your needs.
 This simple cluster will feature:
 
  - A Master server to host the Coordinator and Overlord processes
- - Two scalable, fault-tolerant Data servers running Historical and MiddleManager processes
+ - Two scalable, fault-tolerant Data servers running Historical and Middle Manager processes
  - A query server, hosting the Druid Broker and Router processes
 
 In production, we recommend deploying multiple Master servers and multiple Query servers in a fault-tolerant configuration based on your specific fault-tolerance needs, but you can get started quickly with one Master and one Query server and add more servers later.
@@ -58,7 +58,7 @@ Example Master server configurations that have been sized for this hardware can 
 
 #### Data server
 
-Historicals and MiddleManagers can be colocated on the same server to handle the actual data in your cluster. These servers benefit greatly from CPU, RAM,
+Historicals and Middle Managers can be colocated on the same server to handle the actual data in your cluster. These servers benefit greatly from CPU, RAM,
 and SSDs.
 
 In this example, we will be deploying the equivalent of two AWS [i3.4xlarge](https://aws.amazon.com/ec2/instance-types/i3/) instances.
@@ -117,7 +117,7 @@ In a clustered deployment, having multiple Data servers is a good idea for fault
 
 When choosing the Data server hardware, you can choose a split factor `N`, divide the original CPU/RAM of the single-server deployment by `N`, and deploy `N` Data servers of reduced size in the new cluster.
 
-Instructions for adjusting the Historical/MiddleManager configs for the split are described in a later section in this guide.
+Instructions for adjusting the Historical/Middle Manager configs for the split are described in a later section in this guide.
 
 #### Query server
 
@@ -133,16 +133,16 @@ The [basic cluster tuning guide](../operations/basic-cluster-tuning.md) has info
 
 We recommend running your favorite Linux distribution. You will also need 
 
-* [Java 8u92+, 11, or 17](../operations/java.md)
-* Python 2 or Python 3
+* [Java 25](../operations/java.md)
+* Python 3
 
 :::info
  If needed, you can specify where to find Java using the environment variables
  `DRUID_JAVA_HOME` or `JAVA_HOME`. For more details run the `bin/verify-java` script.
 :::
 
-For information about installing Java, see the documentation for your OS package manager. If your Ubuntu-based OS does not have a recent enough version of Java, WebUpd8 offers [packages for those
-OSes](http://www.webupd8.org/2012/09/install-oracle-java-8-in-ubuntu-via-ppa.html).
+For information about installing Java, see the documentation for your OS package manager. If your Ubuntu-based OS does not have a recent enough version of Java, Linux Uprising offers [packages for those
+OSes](https://launchpad.net/~linuxuprising/+archive/ubuntu/java).
 
 ## Download the distribution
 
@@ -150,14 +150,14 @@ First, download and unpack the release archive. It's best to do this on a single
 since you will be editing the configurations and then copying the modified distribution out to all
 of your servers.
 
-[Download](https://www.apache.org/dyn/closer.cgi?path=/druid/27.0.0/apache-druid-27.0.0-bin.tar.gz)
-the 27.0.0 release.
+[Download](https://www.apache.org/dyn/closer.cgi?path=/druid/39.0.0/apache-druid39.0.0-bin.tar.gz)
+the 39.0.0 release.
 
 Extract Druid by running the following commands in your terminal:
 
 ```bash
-tar -xzf apache-druid-27.0.0-bin.tar.gz
-cd apache-druid-27.0.0
+tar -xzf apache-druid-39.0.0-bin.tar.gz
+cd apache-druid-39.0.0
 ```
 
 In the package, you should find:
@@ -166,7 +166,6 @@ In the package, you should find:
 * `bin/*` - scripts related to the [single-machine quickstart](index.md)
 * `conf/druid/cluster/*` - template configurations for a clustered setup
 * `extensions/*` - core Druid extensions
-* `hadoop-dependencies/*` - Druid Hadoop dependencies
 * `lib/*` - libraries and dependencies for core Druid
 * `quickstart/*` - files related to the [single-machine quickstart](index.md)
 
@@ -278,27 +277,6 @@ mapred-site.xml) on the classpath of your Druid processes. You can do this by co
 
 Please see the [HDFS extension](../development/extensions-core/hdfs.md) documentation for more info.
 
-<a name="hadoop"></a>
-
-## Configure for connecting to Hadoop (optional)
-
-If you will be loading data from a Hadoop cluster, then at this point you should configure Druid to be aware
-of your cluster:
-
-- Update `druid.indexer.task.hadoopWorkingPath` in `conf/druid/cluster/middleManager/runtime.properties` to
-a path on HDFS that you'd like to use for temporary files required during the indexing process.
-`druid.indexer.task.hadoopWorkingPath=/tmp/druid-indexing` is a common choice.
-
-- Place your Hadoop configuration XMLs (core-site.xml, hdfs-site.xml, yarn-site.xml,
-mapred-site.xml) on the classpath of your Druid processes. You can do this by copying them into
-`conf/druid/cluster/_common/core-site.xml`, `conf/druid/cluster/_common/hdfs-site.xml`, and so on.
-
-Note that you don't need to use HDFS deep storage in order to load data from Hadoop. For example, if
-your cluster is running on Amazon Web Services, we recommend using S3 for deep storage even if you
-are loading data using Hadoop or Elastic MapReduce.
-
-For more info, please see the [Hadoop-based ingestion](../ingestion/hadoop.md) page.
-
 ## Configure Zookeeper connection
 
 In a production cluster, we recommend using a dedicated ZK cluster in a quorum, deployed separately from the Druid servers.
@@ -324,7 +302,7 @@ You can copy your existing `coordinator-overlord` configs from the single-server
 
 #### Data
 
-Suppose we are migrating from a single-server deployment that had 32 CPU and 256GiB RAM. In the old deployment, the following configurations for Historicals and MiddleManagers were applied:
+Suppose we are migrating from a single-server deployment that had 32 CPU and 256GiB RAM. In the old deployment, the following configurations for Historicals and Middle Managers were applied:
 
 Historical (Single-server)
 
@@ -334,7 +312,7 @@ druid.processing.numMergeBuffers=8
 druid.processing.numThreads=31
 ```
 
-MiddleManager (Single-server)
+Middle Manager (Single-server)
 
 ```
 druid.worker.capacity=8
@@ -351,7 +329,7 @@ Historical
 - `druid.processing.numMergeBuffers`: Divide the old value from the single-server deployment by the split factor
 - `druid.processing.buffer.sizeBytes`: Keep this unchanged
 
-MiddleManager:
+Middle Manager:
 
 - `druid.worker.capacity`: Divide the old value from the single-server deployment by the split factor
 - `druid.indexer.fork.property.druid.processing.numMergeBuffers`: Keep this unchanged
@@ -368,7 +346,7 @@ druid.processing.numMergeBuffers=4
 druid.processing.numThreads=15
 ```
 
-New MiddleManager (on 2 Data servers)
+New Middle Manager (on 2 Data servers)
 
 ```
 druid.worker.capacity=4
@@ -423,7 +401,7 @@ Copy the Druid distribution and your edited configurations to your Master server
 If you have been editing the configurations on your local machine, you can use *rsync* to copy them:
 
 ```bash
-rsync -az apache-druid-27.0.0/ MASTER_SERVER:apache-druid-27.0.0/
+rsync -az apache-druid-39.0.0/ MASTER_SERVER:apache-druid-39.0.0/
 ```
 
 ### No Zookeeper on Master
@@ -460,8 +438,8 @@ bin/start-cluster-data-server
 You can add more Data servers as needed.
 
 :::info
- For clusters with complex resource allocation needs, you can break apart Historicals and MiddleManagers and scale the components individually.
- This also allows you take advantage of Druid's built-in MiddleManager autoscaling facility.
+ For clusters with complex resource allocation needs, you can break apart Historicals and Middle Managers and scale the components individually.
+ This also allows you take advantage of Druid's built-in Middle Manager autoscaling facility.
 :::
 
 ## Start Query Server

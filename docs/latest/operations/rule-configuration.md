@@ -22,7 +22,7 @@ title: "Using rules to drop and retain data"
   ~ under the License.
   -->
 
-Data retention rules allow you to configure Apache Druid to conform to your data retention policies. Your data retention policies specify which data to retain and which data to drop from the cluster.
+Data retention rules allow you to configure Apache&circledR; Druid to conform to your data retention policies. Your data retention policies specify which data to retain and which data to drop from the cluster.
 
 Druid supports [load](#load-rules), [drop](#drop-rules), and [broadcast](#broadcast-rules) rules. Each rule is a JSON object. See the [rule definitions below](#load-rules) for details.
 
@@ -277,7 +277,9 @@ Set the following property:
 
 ## Broadcast rules
 
-Druid extensions use broadcast rules to load segment data onto all brokers in the cluster. Apply broadcast rules in a test environment, not in production.
+Druid extensions use broadcast rules to load segment data onto all Brokers in the cluster. Apply broadcast rules in a test environment, not in production.
+To use broadcast rules, ensure that `druid.segmentCache.locations` is configured on both Brokers and Historicals.
+This ensures that Druid can load the segments onto those servers. For more information, see [Segment cache size](../operations/basic-cluster-tuning.md#segment-cache-size).
 
 ### Forever broadcast rule
 
@@ -343,6 +345,8 @@ To reload dropped data:
 
 1. Set your retention period&mdash;for example, change the retention period from one month to two months.
 2. Use the web console or the API to mark all segments belonging to the datasource as `used`.
+
+This prompts Druid to rerun the Coordinator rules and load all missing segments. The Coordinator identifies the latest version of the segments and drops older versions.
 
 ## Learn more
 
