@@ -108,7 +108,7 @@ Tools
 * [rb-druid-indexer](https://github.com/redBorder/rb-druid-indexer) - redBorder cluster-compatible distributed service for automatically managing Druid supervisor task submissions and spec file configurations.
 * [apache-druid-mcp-server](https://github.com/AnilPuram/apache-druid-mcp-server) - Model Context Protocol (MCP) server for Apache Druid that provides AI tools and clients with seamless access to query, manage, and interact with Druid datasources through standardized MCP tools.
 * [iunera/druid-mcp-server](https://github.com/iunera/druid-mcp-server) - A Java-based Model Context Protocol (MCP) server for Apache Druid built with Spring AI, supporting OAuth, basic-security-extension, readonlymode, and the latest MCP protocol (stdio/sse/http).
-* [iunera/data-philter](https://github.com/iunera/data-philter) - A local-first, privacy-focused conversational AI interface that translates natural language into SQL for Apache Druid and ClickHouse.
+* [iunera/ypipe](https://github.com/iunera/ypipe) - A local-first, privacy-focused neurosymbolic AI platform that translates natural language into SQL for Apache Druid. It bundles local models, deterministic neurosymbolic AI and MCP server integration without cloud APIs.
 * [deep-bi/druid-operator](https://github.com/deep-bi/druid-operator) - Deep.BI's fork of the Apache Druid Operator for Kubernetes, with bug fixes and production defaults. Compatible with upstream, installed as a Helm chart from charts.deep.bi.
 * [deep-bi/druid-msq-mode-router](https://github.com/deep-bi/druid-msq-mode-router) - One query endpoint that sends each query to the native engine or to MSQ, based on whether the broker's segment timeline covers the queried interval.
 
