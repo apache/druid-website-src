@@ -5,7 +5,7 @@ title: Powered by Apache Druid
 
 :::tip
 
-<a href="https://github.com/apache/druid-website-src/blob/master/src/pages/druid-powered.md"><span class="fa fa-plus"></span> Add your company</a>
+<a href="https://github.com/apache/druid-website-src/blob/master/src/pages/druid-powered.md"><span className="fa fa-plus"></span> Add your company</a>
 
 :::
 
@@ -948,6 +948,10 @@ Wipro Limited is an Indian multinational corporation that provides information t
 Wiremind develops solutions for optimizing sold capacity (passenger transportation, airfreight and event/sport ticketing) that blend UX, software and data science.
 
 We process thousands of millions of rows of data to serve our machine learning models and ingest tens of millions of rows by batch indexation each day. We chose Druid because it gives us the ability to query data effectively, the capacity to manage ingesting tasks easily, and the capability to split data for our diverse clients while having a highly scalable architecture for our growth.
+
+## Wordfully
+
+[Wordfully](https://wordfully.ai) is an AI writing assistant for grammar correction, rephrasing, and word definitions. It uses Apache Druid to ingest extension telemetry and writing events such as accepted corrections and rephrase requests, and to query product usage and service latency for on-premise wordfully installation.
 
 ## Xiaomi
 

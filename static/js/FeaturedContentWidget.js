@@ -37,7 +37,7 @@ export  function FeaturedContentContainer({ jsonData }) {
   return (
     <div>
       {firstFive.map((data) => (
-        <FeaturedContent key={data.name} data={data}/>
+        <FeaturedContent key={data.link} data={data}/>
       ))}
     </div>
   );

@@ -204,3 +204,13 @@ code {
     min-height: 230px;
   }
 }
+
+@media (max-width: 840px) {
+  .grid-container {
+    grid-template-columns: 1fr;
+  }
+
+  .druid-feature-container {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+}

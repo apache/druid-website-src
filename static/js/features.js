@@ -35,7 +35,7 @@ export  function CardList({ jsonData }) {
     return (
       <div className="druid-feature-container">
         {jsonData.map((data) => (
-          <SingleCard key={data.id} data={data} />
+          <SingleCard key={data.title} data={data} />
         ))}
       </div>
     );
