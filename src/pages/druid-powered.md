@@ -208,10 +208,6 @@ We are co-authors of [Turnilo](https://allegro.tech/2018/10/turnilo-lets-change-
 Our analytics platform [Storyteller](https://datumo.io/#product) uses power of Apache Druid and Turnilo to help our clients analyze large datasets in interactive manner. 
 Our biggest Druid deployment is responsible for real-time monitoring and data processing of a large video streaming platform (60 000 Events Per Second).
 
-## Deep.BI
-
-[Deep.BI](https://deep.bi/apache-druid/services) runs and supports Apache Druid 24/7 in production for enterprises. We specialize in large-scale deployments: clusters holding hundreds of terabytes and single datasources with over a trillion rows. We build patched Druid releases with CVE fixes for the versions our customers run, maintain a [Kubernetes operator for Druid](https://github.com/deep-bi/druid-operator), develop [open-source Druid extensions](https://github.com/deep-bi/deep-druid-extensions) and contribute fixes back to Apache Druid.
-
 ## Deema.agency
 
 Deema Agency Delivers Results
@@ -220,6 +216,10 @@ We are challenging with the intensive data stream realtime for analytics and bet
 Druid powers our applications related metrics and helps us slice and dice analytics on both historical and realtime metrics.
 
 [Deema.agency](https://deema.agency)
+
+## Deep.BI
+
+[Deep.BI](https://deep.bi/apache-druid/services) runs and supports Apache Druid 24/7 in production for enterprises. We specialize in large-scale deployments: clusters holding hundreds of terabytes and single datasources with over a trillion rows. We build patched Druid releases with CVE fixes for the versions our customers run, maintain a [Kubernetes operator for Druid](https://github.com/deep-bi/druid-operator), develop [open-source Druid extensions](https://github.com/deep-bi/deep-druid-extensions) and contribute fixes back to Apache Druid.
 
 ## Delta Projects
 
