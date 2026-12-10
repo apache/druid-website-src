@@ -58,7 +58,7 @@ def check_source(source_directory):
     return is_valid, error_msg
 
 def replace_text_in_file(destination_directory, druid_version):
-    """
+    r"""
     Find/replace actual Druid version for these placeholders
     "{{DRUIDVERSION}}", "\{\{DRUIDVERSION}}", "\{DRUIDVERSION}", "\{{DRUIDVERSION}}", "\{DRUIDVERSION}}"
     """
