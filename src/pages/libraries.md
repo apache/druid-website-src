@@ -22,6 +22,7 @@ Some great folks have written their own libraries to interact with Apache Druid.
 #### JavaScript
 
 * [7eggs/node-druid-query](https://github.com/7eggs/node-druid-query) - A Node.js client for Druid
+* [implydata/druid-query-toolkit](https://github.com/implydata/druid-query-toolkit) - A TypeScript library for parsing, building and rewriting Druid SQL. Used by the Druid web console.
 * [implydata/plywood](https://github.com/implydata/plywood) - A higher level API for Druid. An extension of the work that was started in facet.js.
 
 #### Clojure
