@@ -14,11 +14,20 @@ github:
 
   rulesets:
     - name: "Default Branch Protection"
-      branches:
-        includes:
-          - "~DEFAULT_BRANCH"
-      bypass_teams:
-        - root
+      target: branch
+      enforcement: active
+      conditions:
+        ref_name:
+          include:
+            - "~DEFAULT_BRANCH"
+          exclude: []
+      bypass_actors:
+        - actor_id: 118420 # root
+          actor_type: Team
+          bypass_mode: always
+      rules:
+        - type: deletion
+        - type: non_fast_forward
     # Raw syntax, because GitHub refuses the secret druid-committers team as a bypass actor.
     # actor_id 4 is the Write repository role, which on this repository only committers hold.
     - name: "Require review"
