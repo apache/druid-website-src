@@ -111,6 +111,7 @@ Tools
 * [iunera/ypipe](https://github.com/iunera/ypipe) - A local-first, privacy-focused neurosymbolic AI platform that translates natural language into SQL for Apache Druid. It bundles local models, deterministic neurosymbolic AI and MCP server integration without cloud APIs.
 * [deep-bi/druid-operator](https://github.com/deep-bi/druid-operator) - Deep.BI's fork of the Apache Druid Operator for Kubernetes, with bug fixes and production defaults. Compatible with upstream, installed as a Helm chart from charts.deep.bi.
 * [deep-bi/druid-msq-mode-router](https://github.com/deep-bi/druid-msq-mode-router) - One query endpoint that sends each query to the native engine or to MSQ, based on whether the broker's segment timeline covers the queried interval.
+* [Paymos-labs/druid-paymos-ingestor](https://github.com/Paymos-labs/druid-paymos-ingestor) - Zero-dependency Java 17/21 real-time webhook ingestion bridge, CLI, and Druid 30+/31+ Kafka supervisor & SQL MSQ spec generator for streaming verified [Paymos](https://paymos.io/) crypto payment webhooks (HMAC-SHA256, RFC 9457, exact integer minor-unit `longSum` rollups) into Apache Druid.
 
 Community Extensions
 --------------------
